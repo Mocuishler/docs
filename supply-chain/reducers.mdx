@@ -1,0 +1,65 @@
+---
+title: "Reducer & Gearbox Suppliers for Quadruped Robots"
+sidebarTitle: "Reducers"
+description: "Explore the harmonic drive and planetary gearbox suppliers that enable the high-torque, precision joints in quadruped robots like Unitree and Spot."
+---
+
+Reducers and gearboxes are among the most critical — and expensive — components in a quadruped robot. They multiply motor torque and reduce speed to usable levels at each joint, and the choice of reducer architecture directly shapes the precision, backdrivability, and longevity of the entire limb. Harmonic drives dominate high-precision applications, while planetary and cycloidal gearboxes serve different performance and cost points. Understanding who makes these components — and who else competes for that supply — is essential for both robot designers and supply chain analysts.
+
+## Reducer Types
+
+Different joint designs call for different reducer technologies. Each type involves fundamental trade-offs between backlash, torque capacity, efficiency, cost, and form factor.
+
+### Harmonic Drive (Strain Wave Gear)
+
+Harmonic drives use a flexible spline deformed by an elliptical wave generator to achieve speed reduction. They deliver zero backlash, very high reduction ratios (typically 30:1 to 160:1) in an extremely compact package, and excellent positional accuracy. These properties make them the preferred choice for robot joints where precision and repeatability are paramount. The trade-off is cost: harmonic drives are significantly more expensive than planetary alternatives, and their flexible spline element has a finite fatigue life.
+
+### Planetary Gearbox
+
+Planetary gearboxes arrange multiple planet gears around a central sun gear, distributing load across several contact points simultaneously. This gives them high torque density and good efficiency in a compact form factor. They introduce some backlash — measurable play at the output — which makes them less suitable than harmonic drives for the highest-precision joints, but acceptable for applications where cost and robustness outweigh the need for zero-backlash accuracy.
+
+### Cycloidal Drive
+
+Cycloidal drives use an eccentric cam and a cycloidal disc to achieve very high torque density with excellent shock-load resistance. They are durable under impact loading and are increasingly used in heavy-duty robot joints where harmonic drives would be at risk of flex-spline fatigue. Their complexity and manufacturing precision requirements keep cost high, though typically below harmonic drives at equivalent torque ratings.
+
+### Ball Screw / Roller Screw
+
+Ball screws and roller screws convert rotary motor output into linear motion with high efficiency and controllable force. They are used in robot joints designed around a linear actuation principle — pushing and pulling rather than rotating — and appear in some hip, spine, and specialized limb designs where the mechanical advantage of linear motion is preferred.
+
+---
+
+## Key Reducer Suppliers
+
+The following companies supply reducers and gearboxes to one or more of the leading quadruped and humanoid robot platforms.
+
+| Company | Chinese Name | City | Stock | Customers | Type |
+|---|---|---|---|---|---|
+| Leaderdrive | 绿的谐波 | Suzhou | 688017.SH | Tesla, Figure AI, AGI Bot, Unitree | Harmonic drive |
+| Zhejiang Laifual Drive | 来福谐波 | Zhejiang | Private | Unitree | Harmonic drive |
+| Shuanghuan Driveline | 双环传动 | Tiantaishan | 002472.SZ | Tesla, Unitree | Planetary gear |
+| Zhaowei Machinery | 兆威机电 | Shenzhen | 003021.SZ | Tesla, Unitree | Micro gearbox |
+| Zhongda Leader | 中大力德 | Ningbo | 002896.SZ | AGI Bot, Unitree | Gear reducers |
+| Guomao Reducer | 国茂股份 | Changzhou | 603915.SH | Tesla | Gear reducers |
+| Haozhi Electromechanical | 昊志机电 | Guangzhou | 300503.SZ | Tesla | High-speed spindles and precision drives |
+| Qinchuan Machine Tool | 秦川机床 | Baoji | 000837.SZ | Tesla | Harmonic drive; legacy machine-tool precision manufacturing |
+| Henggong Precision | 恒工精密 | Handan | 301261.SZ | Tesla, AGI Bot | Precision reducers |
+| Haoneng Technology | 豪能股份 | Chengdu | 603809.SH | Tesla | Gear reducers; automotive and industrial background |
+| Kinco Automation | 步科股份 | Shenzhen | 688160.SH | Tesla | Servo gear and motion control integration |
+
+<Note>
+  **Leaderdrive** (绿的谐波) is the dominant harmonic drive supplier in the Chinese robot market, with confirmed supply relationships across all four major robot makers: **Tesla, Figure AI, AGI Bot, and Unitree**. This breadth of customer coverage makes Leaderdrive both a critical infrastructure company for the global robot industry and a single point of concentration risk. Any constraint on Leaderdrive's capacity — whether from demand surge, material shortages, or export controls — would propagate simultaneously across multiple competing platforms.
+</Note>
+
+---
+
+## Why Harmonic Drives Dominate Robot Joints
+
+You will notice that harmonic drives appear disproportionately in high-performance quadruped and humanoid joints. Three properties explain this dominance.
+
+**Zero backlash** means there is no dead zone between command and output. In a legged robot, backlash in a knee or hip joint introduces instability into the control loop, making it harder to maintain balance during dynamic gaits. Harmonic drives eliminate this problem entirely through the continuous mesh of the flexible spline.
+
+**High reduction ratios** allow a small, high-speed motor to produce the large torques needed at the joint — without requiring a large, heavy motor. A 100:1 harmonic drive multiplies motor torque by a factor of 100 (minus efficiency losses), enabling joint torques in the range of hundreds of Newton-meters from a motor that fits in the palm of your hand.
+
+**Compact form factor** is a consequence of the concentric, coaxial design of the strain wave mechanism. Input shaft, wave generator, flex spline, and output all share a common axis, producing a package that fits inside a limb cross-section that must also accommodate wiring, cooling, and structural load paths.
+
+The cost premium of harmonic drives over planetary alternatives is real and meaningful at scale. As quadruped robot production volumes increase, expect continued investment in harmonic drive capacity — particularly from Leaderdrive and Zhejiang Laifual Drive — as well as ongoing development of cycloidal and advanced planetary alternatives that can approach harmonic drive precision at lower manufacturing cost.

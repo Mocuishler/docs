@@ -1,0 +1,49 @@
+---
+title: "Search & Rescue Applications for Quadruped Robots"
+sidebarTitle: "Search & Rescue"
+description: "Discover how quadruped robots assist first responders in disaster scenarios, navigating rubble, confined spaces, and hazardous areas to locate survivors."
+---
+
+Search and rescue (SAR) operations demand exactly the capabilities that quadruped robots excel at — traversing unstable and uneven terrain, accessing spaces too dangerous or too confined for human responders, and operating for extended periods under physically and environmentally hostile conditions. While the use of quadruped robots in SAR remains an active area of research and field trial rather than routine deployment, meaningful real-world experience has accumulated from disaster responses, fire service evaluations, and military applications.
+
+## Key Requirements for SAR Robots
+
+Deploying a quadruped robot effectively in a search and rescue context imposes a demanding set of requirements that differ significantly from structured industrial environments:
+
+- **Terrain adaptability** — collapsed buildings, earthquake rubble, flood debris, and underground tunnel environments all require a platform that can handle steep inclines, loose surfaces, sharp protrusions, and unpredictable voids without operator intervention at every step.
+- **Sensor payload** — effective SAR missions require at minimum a front-facing camera, ideally supplemented by a thermal imager for victim detection through smoke or dust, and a microphone array for survivor voice or sound detection.
+- **Battery life** — extended missions in large disaster areas may require several hours of continuous operation. Most current platforms deliver 60–90 minutes on a single charge, making battery swap logistics a critical planning consideration.
+- **Durability** — in rubble environments, the robot will fall, be struck by debris, and operate in conditions of dust, water, and temperature extremes. Falls and impacts should be survivable without mission abort.
+- **Communication** — GPS-denied environments (underground, inside collapsed structures) require the robot to carry or deploy its own communication relay, typically via UWB or mesh Wi-Fi.
+- **Size** — the robot must be able to pass through doorways and gaps representative of collapsed domestic construction. A practical target is fitting through a **60 cm clearance**, which rules out the largest industrial quadrupeds for interior rubble work.
+
+## Relevant Capabilities
+
+Quadruped platforms equipped appropriately for SAR can contribute to incident response in several distinct ways:
+
+- **3D mapping of collapsed structures** — LiDAR-equipped robots can generate real-time 3D maps of interior spaces, helping incident commanders understand structural voids, blocked egress routes, and areas not yet searched.
+- **Victim detection via thermal imaging** — a thermal camera payload detects the heat signature of survivors — including those hidden by debris or unconscious — at ranges and in conditions where visual cameras are ineffective.
+- **Gas detection in post-disaster environments** — natural gas, carbon monoxide, and methane are common post-disaster hazards. A gas sensor payload allows the robot to assess atmospheric safety before human responders enter a space.
+- **Communication relay** — in tunnels, subway systems, and multi-floor collapsed structures, the robot can act as an active mesh networking node, extending the communication range of responders inside the structure.
+
+## Deployment Examples
+
+Field experience with quadruped robots in SAR contexts is growing, though most deployments to date have been evaluations or supplementary rather than primary response tools:
+
+- **Boston Dynamics Spot** has been evaluated by fire and rescue services in the United States and Europe, as well as deployed by US military units for reconnaissance in urban environments. Spot's sensor suite and teleoperation stability make it well-suited to structured evaluation scenarios.
+- **Unitree robots** have been used in China for reconnaissance following post-earthquake emergency operations, providing imagery of difficult-to-access areas and reducing risk to human responders during initial assessment.
+- The **EU-funded TRADR project** (Long-Term Human-Robot Teaming for Robot-Assisted Disaster Response) conducted multi-year research into deploying heterogeneous robot teams — including legged platforms — in realistic disaster scenarios, producing important findings about human-robot teaming and autonomy in SAR contexts.
+
+<Warning>
+Quadruped robots are tools that assist trained first responders — they are not replacements for human judgment, incident command, or the skills of experienced rescue personnel. Autonomous or teleoperated robots can fail, lose communication, get stuck, or provide misleading data. All robot-derived information should be evaluated critically by incident commanders. Human oversight and decision authority must be maintained throughout any SAR operation involving robotic assets.
+</Warning>
+
+## Technical Considerations
+
+Effective SAR deployment requires careful technical planning beyond selecting a platform:
+
+**Autonomous navigation vs. teleoperation** — fully autonomous navigation in rubble environments remains an open research problem. Current deployments typically rely on semi-autonomous operation: the robot navigates short segments autonomously while a human operator monitors and intervenes at decision points. Plan your mission architecture and operator training accordingly.
+
+**Latency requirements for live teleoperation** — effective teleoperation of a robot traversing unstable terrain requires a control loop latency below approximately 100 ms. Higher latency degrades the operator's ability to react to terrain changes and significantly increases fall rate. Assess your communication infrastructure against this threshold before field deployment.
+
+**Haptic feedback for remote operation** — research platforms have demonstrated that haptic feedback — transmitting force and contact data to the operator's control interface — materially improves teleoperation performance in complex terrain. While not yet standard on commercial platforms, it is an active development area for next-generation SAR-focused systems.

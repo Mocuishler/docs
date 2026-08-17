@@ -1,0 +1,73 @@
+---
+title: "Materials & Build Quality in Quadruped Robots"
+sidebarTitle: "Materials"
+description: "Explore the lightweight alloys, carbon fiber composites, and engineering polymers that make quadruped robots rigid, light, and durable."
+---
+
+The materials used in a quadruped robot's frame and covers determine its weight, strength, thermal properties, and longevity in the field. A robot that is too heavy burns through its battery quickly and places excessive load on its actuators; one that is too flexible introduces compliance that the control system cannot fully compensate for; one built from the wrong polymers may crack on the first hard fall. Every material choice in a well-engineered platform represents a deliberate trade-off between mass, stiffness, cost, and repairability.
+
+## Structural Materials
+
+The structural skeleton of a quadruped — its body chassis, hip housings, thigh links, and lower leg segments — must survive thousands of dynamic load cycles, occasional hard landings, and direct impacts without deforming. The following materials appear most frequently in production platforms.
+
+### Aluminum Alloys
+
+Aluminum alloys dominate quadruped frames because they offer an excellent balance of weight, machinability, and corrosion resistance at reasonable cost. Two alloys appear most commonly:
+
+- **6061-T6** is the workhorse alloy for body frames, motor housings, and structural brackets. It machines cleanly, welds readily, and accepts anodizing for surface protection. Its yield strength (~276 MPa) is sufficient for most structural applications.
+- **7075-T6** is stronger (~503 MPa yield) but less weldable. You will find it in high-stress locations such as hip pivot brackets and joint interface plates where mass must be minimized without sacrificing strength.
+
+### Carbon Fiber Reinforced Polymer (CFRP)
+
+CFRP achieves stiffness-to-weight ratios that no metal alloy can match. Quadruped limb segments — particularly the lower leg, which must be as light as possible to minimize the rotational inertia that the hip actuator must accelerate and decelerate — are prime candidates for CFRP. A CFRP lower leg can be 40–60% lighter than its aluminum equivalent at equivalent stiffness. The trade-off is cost: CFRP parts require specialized layup and curing processes, and repairs in the field are impractical.
+
+### Titanium
+
+Titanium (Grade 5, Ti-6Al-4V) appears selectively at the highest-stress joints: ankle pivots, foot contact surfaces, and critical fasteners that must not yield under repeated impact loading. Its density (~4.5 g/cm³) is higher than aluminum, so it is never used broadly, but its extreme fatigue resistance makes it the right choice where cyclic stress concentrations would cause aluminum to crack over time.
+
+### Magnesium Alloys
+
+Magnesium alloys (such as AZ91D and AM60) offer lower density than aluminum (~1.8 g/cm³) with acceptable structural performance, making them attractive for die-cast body enclosures and non-primary structure. Their use in quadruped robotics is growing as manufacturers look for further mass reduction, though their lower corrosion resistance requires protective coatings in outdoor environments.
+
+## Cover and Housing Materials
+
+The outer shell of a quadruped robot protects internal electronics and actuators from the environment while contributing to the robot's IP rating. Cover materials are chosen for impact resistance, environmental sealing, and repairability rather than structural performance.
+
+<Accordion title="ABS / Polycarbonate Blends">
+  ABS/PC blends are the standard cover material for consumer and entry-level commercial robots. They are easy to injection-mold into complex shapes, accept paint and surface textures well, and offer reasonable impact resistance. Unitree Go2's outer covers use this material class. The primary limitation in demanding field environments is brittleness at low temperatures and susceptibility to UV degradation over time.
+</Accordion>
+
+<Accordion title="Glass-Fiber Reinforced Composites">
+  Industrial-grade platforms destined for harsh environments — oil refineries, mining sites, outdoor infrastructure — use glass-fiber reinforced polymer (GFRP) housings. GFRP offers significantly better impact resistance, chemical resistance, and dimensional stability across temperature extremes than ABS/PC. Boston Dynamics Spot's covers use composite panels rated for IP54 protection. The trade-off is higher manufacturing cost and the need for more specialized repair tooling.
+</Accordion>
+
+<Accordion title="TPU Overmolding">
+  Thermoplastic polyurethane (TPU) is applied as an overmold layer on foot pads, joint seals, and cable entry points. Its high elasticity absorbs impact energy at foot strike — reducing shock loads transmitted to the leg structure — and conforms to irregular surfaces to create effective environmental seals. The rubber-like quality of TPU also provides grip on smooth surfaces, improving traction. Foot pads are the highest-wear component on most quadrupeds and are designed as field-replaceable consumables.
+</Accordion>
+
+## Why Material Choice Matters for Quadrupeds
+
+Material selection in a quadruped robot is not merely an engineering aesthetic — it has direct, measurable consequences for how the robot performs in your deployment.
+
+**Weight and energy consumption** are directly linked. Every 1 kg reduction in leg mass reduces the actuator torque required to swing that leg, which in turn reduces current draw and extends battery runtime. Manufacturers obsess over leg mass in particular because each leg link is accelerated and decelerated thousands of times per hour.
+
+**Stiffness and control precision** are tightly coupled. A compliant, flexible structure behaves differently from what the rigid-body model in the controller assumes. Excess structural flex introduces phase delays between commanded and actual foot positions that the controller cannot fully observe or compensate for. High-stiffness materials — CFRP and 7075 aluminum in particular — keep actual behavior close to the controller's internal model.
+
+**Impact resistance** is non-negotiable. Quadruped robots fall. They fall during software development, during unexpected terrain encounters, during recovery behavior testing, and occasionally during production operations. A platform whose structural components crack or deform on the first hard fall will cost far more in replacement parts over its lifecycle than one built with adequate impact margins from the start.
+
+## Materials at a Glance
+
+| Material | Density (g/cm³) | Strength | Typical Use |
+|---|---|---|---|
+| 6061 Aluminum | 2.7 | High | Frames, motor housings, links |
+| 7075 Aluminum | 2.8 | Very High | High-stress brackets, joint plates |
+| CFRP | 1.6 | Very High | Lower legs, body panels |
+| Magnesium Alloy | 1.8 | Medium-High | Body castings, non-primary structure |
+| ABS/PC Blend | 1.1 | Medium | Consumer covers, housings |
+| GFRP | 1.8 | High | Industrial covers, enclosures |
+| Titanium (Ti-6Al-4V) | 4.5 | Very High | Critical joints, foot contacts |
+| TPU | 1.2 | Low–Medium | Foot pads, seals, overmolding |
+
+<Info>
+  For details on how material sourcing, supply chain traceability, and component lifecycle management affect your procurement and maintenance planning, see the Supply Chain section of this documentation.
+</Info>

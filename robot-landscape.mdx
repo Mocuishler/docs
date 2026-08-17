@@ -1,0 +1,54 @@
+---
+title: "Quadruped Robot Landscape: Leading Platforms Compared"
+sidebarTitle: "Robot Landscape"
+description: "Survey the leading quadruped robot platforms from Unitree, Boston Dynamics, ANYbotics, and more. Compare specs, capabilities, and target markets."
+---
+
+The quadruped robotics market has exploded in the last decade. What began as a niche research discipline confined to university labs and DARPA programs has become a commercially active industry, with platforms ranging from agile, low-cost consumer robots costing a few thousand dollars to ruggedized industrial inspection machines priced above one hundred thousand. Today, quadruped robots are deployed in oil and gas facilities, construction sites, military training grounds, logistics warehouses, and university research labs on every continent. Understanding who makes what — and what each platform is actually designed to do — is the foundation of any serious work in this space.
+
+## Market Segments
+
+The quadruped market is not monolithic. Platforms are built for meaningfully different use cases, and the design priorities, price points, and feature sets reflect those differences. You can think of the market in three broad segments.
+
+**Research and Development**
+
+Research-grade platforms prioritize openness, programmability, and mechanical capability over polish, cost, or ruggedization. They give robotics researchers full access to low-level control interfaces, joint torque data, and onboard compute — allowing teams to develop and test new locomotion algorithms, manipulation capabilities, and perception systems. Platforms in this segment include legacy Unitree robots like the Laikago, IIT's HyQ2Max, and many university-built custom platforms. Price sensitivity is lower, and buyers are typically academic institutions, government research labs, and corporate R&D teams.
+
+**Commercial and Industrial**
+
+Commercial platforms are built to be deployed by non-robotics organizations as tools for inspection, monitoring, and data collection. They prioritize reliability, safety, ease of operation, and integration with enterprise software systems. Boston Dynamics Spot and ANYbotics ANYmal D are the defining examples — both are hardened for outdoor industrial environments, come with managed software ecosystems, and are sold with service contracts and operator training. These platforms carry higher price tags (typically $70,000–$150,000+) but deliver measurable ROI in high-value inspection environments like oil refineries, power plants, and mines.
+
+**Consumer and Prosumer**
+
+Consumer-segment platforms bring quadruped robotics to individual developers, hobbyists, small research teams, and educational institutions. They prioritize affordability and accessibility without sacrificing meaningful capability — Unitree's Go2 and Xiaomi's CyberDog 2 both offer impressive locomotion performance and open development environments at prices an individual or small team can justify. This segment is growing rapidly and is driving much of the unit volume in the global quadruped market.
+
+## Platform Comparison
+
+The table below covers the leading quadruped platforms in production and active development. Use it to orient yourself before diving into individual robot profiles.
+
+| Robot | Maker | Mass (kg) | Speed (m/s) | Payload (kg) | Target Market | Status |
+|---|---|---|---|---|---|---|
+| Unitree Go2 | Unitree Robotics | 15 | 3.5 | 6 | Consumer / Research | Production |
+| Spot | Boston Dynamics | 32 | 1.6 | 14 | Industrial / Enterprise | Production |
+| ANYmal D | ANYbotics | 50 | 1.0 | 10 | Inspection / Industrial | Production |
+| CyberDog 2 | Xiaomi | 8.9 | 3.2 | 3 | Consumer / Research | Production |
+| Laikago | Unitree Robotics | 22 | 1.5 | 5 | Research | Legacy |
+| HyQ2Max | IIT | 80 | 0.6 | — | Research | Prototype |
+
+A few things stand out when you read across this table. Speed and mass trade off sharply — the lightest, fastest platforms (Go2, CyberDog 2) are the consumer-grade machines, while the heaviest platforms (HyQ2Max, ANYmal D) are the slowest. Payload capacity roughly tracks with total mass, which makes physical sense. Boston Dynamics Spot sits in an interesting middle position: heavier and slower than consumer platforms, but with the highest payload in the production segment, which reflects its design priority for carrying inspection sensors and manipulation arms.
+
+## How to Choose a Platform
+
+Matching a quadruped robot to a use case means being honest about what you actually need from the machine. Here is a practical framework.
+
+**If you are doing locomotion or controls research**, you want a platform with full low-level API access, transparent actuator dynamics, and an active developer community. The Unitree Go2 is the current default choice for academic research on a constrained budget — its combination of performance, price, and open interfaces is hard to match. If your work requires heavier payloads, hydraulic actuation, or extreme terrain capability, look at research-oriented platforms or custom builds.
+
+**If you are deploying for industrial inspection**, your priorities are reliability, IP rating, software integration, and vendor support. ANYmal D and Boston Dynamics Spot are the two dominant options. Spot has the broader third-party ecosystem and the largest installed base; ANYmal D has a strong track record in European industrial environments and a focus on autonomous inspection workflows. Both require significant budget and operator training investment.
+
+**If you are building a product or prototype on top of a quadruped**, the consumer-segment platforms give you the best starting point. The Go2 and CyberDog 2 both have ROS 2 support, onboard AI compute, and large developer communities. You can build meaningful autonomy and manipulation capabilities on top of these platforms without the cost and complexity of enterprise platforms.
+
+**If you are evaluating the market broadly** — for investment, policy, procurement planning, or competitive analysis — start with the full robot profiles to understand the technology differentiation, then move into the industry analysis for the commercial and geopolitical context.
+
+<Tip>
+  Explore the individual robot profiles for detailed hardware teardowns, sensor suite specifications, compute architecture breakdowns, software stack documentation, and supply chain data for each platform. Each profile also cross-references the relevant technology deep-dives so you can trace how design choices connect across the full system.
+</Tip>

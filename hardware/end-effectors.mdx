@@ -1,0 +1,81 @@
+---
+title: "End-Effectors and Manipulation Arms for Quadruped Robots"
+sidebarTitle: "End-Effectors"
+description: "Learn how robotic arms, grippers, and tool mounts expand quadruped robots from mobility-only platforms to full manipulation systems."
+---
+
+While quadruped robots excel at mobility, many industrial deployments require them to interact with the physical world — turning valves, pressing buttons, opening doors, and picking up objects. A robot that can only walk to a location is useful; one that can also act on what it finds there is transformative. End-effectors and manipulation arms provide this capability, turning a mobile platform into a fully autonomous inspection and intervention system.
+
+## Spot Arm
+
+The Boston Dynamics Spot Arm is the most widely deployed manipulation system on a quadruped platform. It extends Spot's mission repertoire from passive inspection to active intervention.
+
+<Accordion title="Degrees of Freedom and Payload">
+  The Spot Arm provides **six degrees of freedom (6 DOF)**, giving it the range of motion needed to reach objects above, below, and to the sides of the robot's body. Its rated payload is **4 kg**, which covers the majority of objects encountered in industrial environments — valve wheels, door handles, small equipment panels, and sample containers.
+</Accordion>
+
+<Accordion title="Integrated Gripper and Camera">
+  The end of the arm terminates in a parallel-jaw gripper with an integrated wrist camera. This camera provides a close-up view of the grasp target that the body cameras cannot easily supply, enabling the robot to precisely align the gripper before closing. The gripper's finger geometry is designed for a wide range of object shapes without requiring tool changes.
+</Accordion>
+
+<Accordion title="Supported Manipulation Tasks">
+  Out of the box, Spot Arm supports the following behaviors via the Spot SDK:
+
+  - **Door opening** — pushing and pulling doors with round or lever handles
+  - **Valve turning** — grasping and rotating circular valve wheels
+  - **Object pick-and-place** — grasping objects from defined positions and relocating them
+  - **Button pressing** — interacting with panels and switches
+  - **Stowing and unstowing** — safely folding the arm during transit and extending it for work
+</Accordion>
+
+<Accordion title="SDK and Custom Behaviors">
+  The Spot SDK exposes full arm control via Python and C++ APIs. You can define custom grasp poses, specify Cartesian trajectories, and combine arm motion with body locomotion in a single coordinated behavior. The `ArmSurfaceContact` API lets you implement force-controlled surface interaction — useful for tasks like wiping, probing, or pressing with a defined force rather than a fixed position.
+</Accordion>
+
+## Payload Mounting Systems
+
+Even robots without a dedicated arm can carry a wide range of tools and sensors using their payload mounting infrastructure.
+
+Spot, Go2 Pro, and ANYmal all provide **standardized payload rails** — mechanical interfaces on the top and sides of the robot body that accept custom hardware. These rails follow defined load limits, connector pinouts, and communication interfaces, so you can attach a sensor package developed for one deployment and reuse it across future missions without re-engineering the mount.
+
+Key considerations when designing a payload for a rail mount:
+
+- **Mechanical envelope**: stay within the published keep-out zones to avoid interference with leg motion and the arm (if fitted)
+- **Electrical interface**: use the robot's payload power bus (typically 24 V or 48 V) rather than carrying a separate battery, which adds weight and management complexity
+- **Communication**: most platforms offer Ethernet and USB payload ports; use the robot's internal network to stream data back to onboard compute or through to a remote operator
+- **Vibration tolerance**: quadruped gait produces regular mechanical vibration; ensure sensors are mounted with appropriate isolation if they are sensitive to shock
+
+## Common End-Effector Types
+
+<Accordion title="Grippers">
+  **Parallel jaw grippers** are the most common type — two opposing fingers close symmetrically on a target object. They are simple, reliable, and handle a wide range of object sizes. **Vacuum grippers** (suction cups) are preferred for flat, smooth objects like panels, glass surfaces, and packaged goods, where a jaw gripper would struggle to find purchase.
+</Accordion>
+
+<Accordion title="Inspection Tools">
+  Many deployments attach sensors directly to the end-effector mount rather than adding a full manipulation arm:
+
+  - **Thermal (IR) cameras** for detecting hot spots in electrical panels, pipes, and motors
+  - **Gas detectors** for methane, CO, H₂S, and other hazardous gases in industrial environments
+  - **Ultrasonic thickness gauges** for pipe wall integrity measurement
+  - **High-resolution optical cameras** on pan-tilt units for reading gauges and meters
+
+  These tools are typically fixed to the robot body or a small articulated mount rather than the full 6 DOF arm, keeping cost and weight lower when active grasping is not required.
+</Accordion>
+
+<Accordion title="Custom Tool Plates">
+  For highly specialized tasks, integrators fabricate custom tool plates that bolt to the arm's wrist flange or the body payload rail. A tool plate can carry any combination of sensors, actuators, or passive tools. When designing a custom plate, work within the arm's rated payload and center-of-gravity limits — exceeding these parameters degrades manipulation accuracy and can trigger safety limits in the controller.
+</Accordion>
+
+## Design Considerations
+
+Adding a manipulation arm or heavy end-effector to a quadruped platform requires careful attention to the following constraints.
+
+**Weight budget**: every kilogram added to the robot reduces battery runtime, increases joint loads, and narrows the stability margin. A Spot Arm adds approximately 8 kg to the platform; combined with a sensor payload, this can reduce mission endurance by 20–30% compared to a bare robot. Plan your payload configuration against the manufacturer's published weight limits before finalizing your hardware.
+
+**Center of gravity (CoG)**: the whole-body controller assumes a nominal CoG position. Heavy payloads mounted fore or aft of the body center shift the CoG and require the controller to compensate with adjusted leg loading. Most platforms let you declare a payload mass and offset so the controller can account for it automatically — always configure this parameter when adding substantial payload.
+
+**Cable management**: a manipulation arm with a wrist camera and tool requires power and data cables to route from the body through multiple moving joints. Poor cable routing leads to chafing, connector fatigue, and eventual failure. Use the arm manufacturer's recommended routing guides and leave enough slack for the full range of motion without the cable going taut.
+
+<Note>
+  Adding a manipulation arm significantly increases both the cost of the platform and the complexity of mission planning. Arm-equipped robots require additional operator training, more sophisticated autonomy software, and careful safety assessment before operating near people. Factor these requirements into your deployment timeline and budget from the outset.
+</Note>

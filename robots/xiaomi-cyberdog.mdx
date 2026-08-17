@@ -1,0 +1,179 @@
+---
+title: "Xiaomi CyberDog 2: AI Robotic Dog Specs & Features"
+sidebarTitle: "CyberDog 2"
+description: "Xiaomi CyberDog 2 is a sleek consumer quadruped robot with real-time AI perception, bionic design, and an open-source firmware ecosystem."
+---
+
+The Xiaomi CyberDog 2 is a consumer and enthusiast quadruped robot that blends bionic aesthetics with serious AI and sensor hardware. At under 9 kg with an NVIDIA Jetson Xavier NX brain, a 3D LiDAR, and a 19-degree-of-freedom body that includes an expressive head, it punches well above its price class. The open-source ROS2-compatible SDK makes it equally attractive to hobbyists wanting a smart robotic companion and to developers who want a capable, affordable platform for computer vision, SLAM, and legged-robot research.
+
+## Quick Specs
+
+| Specification | Value |
+|---|---|
+| Mass | 8.9 kg |
+| Body Height | ~47 cm |
+| Full Upright Height | ~80 cm |
+| Top Speed | 3.2 m/s |
+| Payload Capacity | 3 kg |
+| Degrees of Freedom | 19 (12 leg + 7 neck/head) |
+| Peak Motor Torque | 100 Nm (leg joint) |
+| Battery Runtime | ~40 minutes |
+| IP Rating | IP44 (splash-resistant) |
+| Compute | NVIDIA Jetson Xavier NX |
+| WiFi | WiFi 6 (802.11ax) |
+| Price | ~$3,000 USD |
+
+## Hardware
+
+<Tabs>
+  <Tab title="Body & Structure">
+    The CyberDog 2 features a visually distinctive bionic design, closely modelled on canine proportions with a large expressive head that houses the primary sensor payload. The body frame uses aluminium alloy structural members with polymer exterior panels, keeping mass low while providing sufficient rigidity for dynamic manoeuvres.
+
+    | Parameter | Detail |
+    |---|---|
+    | Body Height | ~47 cm (body only) |
+    | Full Upright Height | ~80 cm |
+    | Mass | 8.9 kg |
+    | IP Rating | IP44 (splash and foreign object resistant) |
+    | Primary Materials | Aluminium alloy, engineering polymer |
+    | Head Articulation | 7-DOF neck/head assembly |
+    | Total DOF | 19 (12 leg + 7 neck/head) |
+    | Gaits | Walk, trot, run, stair climb |
+
+    The 7-DOF neck and head assembly is one of the CyberDog 2's most distinctive features. It allows the robot to look around naturally, track faces and objects, and display emotive head gestures — a significant step beyond the fixed-head designs common to most quadrupeds.
+  </Tab>
+  <Tab title="Legs & Joints">
+    The four legs each provide three degrees of freedom using the standard hip abduction/adduction, hip flexion/extension, and knee flexion/extension layout — the same 3-DOF-per-leg configuration used across most modern quadrupeds.
+
+    | Joint | DOF | Peak Torque |
+    |---|---|---|
+    | Hip Ab/Ad | 1 | 100 Nm |
+    | Hip Flex/Ext | 1 | 100 Nm |
+    | Knee Flex/Ext | 1 | 100 Nm |
+
+    At 100 Nm peak torque, the CyberDog 2's leg actuators are exceptionally powerful relative to the robot's 8.9 kg body mass — a ratio that contributes to its ability to perform dynamic manoeuvres like back-flips and rapid stair ascent at a body weight where other robots would lack the torque margin.
+  </Tab>
+</Tabs>
+
+## Actuation
+
+The CyberDog 2 uses **Xiaomi proprietary cyber motors** — custom-designed integrated actuator modules that combine motor, driver electronics, and torque sensing in a compact, lightweight package.
+
+| Parameter | Value |
+|---|---|
+| Actuator Type | Xiaomi proprietary integrated cyber motor |
+| Peak Torque | 100 Nm per leg joint |
+| Torque Sensing | Yes — integrated |
+| Gear Ratio | Low-reduction (quasi-direct-drive style) |
+| Thermal Management | Active cooling integrated in motor module |
+| Quantity | 12 leg joints + 7 head/neck joints = 19 total |
+
+<Tip>
+  The 100 Nm peak torque figure makes each CyberDog 2 leg joint more powerful than some industrial quadruped joints in absolute terms. This large torque headroom means the robot can carry 3 kg payloads, perform back-flips, and recover from aggressive perturbations without approaching actuator limits in normal operation.
+</Tip>
+
+## Sensors & Compute
+
+<Tabs>
+  <Tab title="Sensors">
+    CyberDog 2 carries a rich multi-sensor array concentrated in and around the head, providing the data needed for real-time AI perception, SLAM, and interaction.
+
+    | Sensor | Specification | Location |
+    |---|---|---|
+    | 3D LiDAR | Mid-range rotating or solid-state LiDAR | Head/body top |
+    | Fisheye Cameras | ×3, wide-angle surround vision | Body |
+    | Intel RealSense D430 | RGB-D depth camera | Head front |
+    | NVIDIA Camera Module | High-res front RGB camera | Head front |
+    | Touch Sensors | Capacitive touch panels | Body surface |
+    | Foot Force Sensors | Per-foot ground contact and force | Foot pads |
+    | IMU | 6-axis high-rate IMU | Body centre |
+
+    The pairing of the Intel RealSense D430 depth camera with the NVIDIA front camera in the head gives CyberDog 2 simultaneous high-quality depth data and high-resolution visual data from the same viewpoint — valuable for tasks like face recognition, object detection, and visual navigation.
+  </Tab>
+  <Tab title="Compute">
+    The NVIDIA Jetson Xavier NX is a significant compute investment for a consumer-priced robot. It delivers genuine GPU-accelerated inference capability for running neural networks locally without cloud dependency.
+
+    | Component | Specification |
+    |---|---|
+    | CPU | 8-core ARM Carmel (Jetson Xavier NX) |
+    | GPU | 384-core Volta GPU (Jetson Xavier NX) |
+    | AI Performance | Up to 21 TOPS |
+    | RAM | 8 GB LPDDR4x |
+    | Storage | NVMe SSD (onboard) |
+    | WiFi | WiFi 6 (802.11ax) |
+    | Bluetooth | Bluetooth 5.0 |
+    | Ports | USB 3.0, HDMI, GPIO, UART |
+
+    The 384-core Volta GPU enables real-time inference for tasks like YOLO object detection, face recognition, semantic segmentation, and depth estimation — workloads that would overwhelm the CPUs used in lower-cost quadrupeds.
+  </Tab>
+</Tabs>
+
+## Software & AI
+
+<Tabs>
+  <Tab title="SDK & Ecosystem">
+    CyberDog 2 ships with an open-source SDK and full ROS2 compatibility, making it one of the most developer-friendly consumer quadrupeds available.
+
+    | Feature | Detail |
+    |---|---|
+    | SDK Name | CyberDog SDK (open-source) |
+    | ROS Version | ROS 2 compatible |
+    | Languages | Python, C++ |
+    | Source Code | Available on GitHub (Xiaomi open-source) |
+    | Simulation | ROS2 sim environments, Gazebo |
+    | Firmware | Open-source; community contributions accepted |
+    | Developer Community | Active community on GitHub and forums |
+
+    The open-source firmware model means you are not locked into Xiaomi's first-party feature set. You can modify low-level behaviours, add custom sensor drivers, implement research controllers, and contribute improvements back to the community.
+  </Tab>
+  <Tab title="AI & Interaction Features">
+    CyberDog 2's AI feature set is designed to make the robot feel genuinely interactive and responsive in everyday environments.
+
+    | Feature | Description |
+    |---|---|
+    | Face Recognition | Identifies and tracks registered users |
+    | Gesture Control | Responds to hand and body gesture commands |
+    | Voice Commands | Natural language voice interaction |
+    | Emotion Expression | Head and body posture-based emotional display |
+    | Person Following | Tracks and follows a designated person |
+    | SLAM Navigation | Onboard map building and localisation |
+    | Back-Flip | Dynamic acrobatic manoeuvre |
+    | Stair Climbing | Ascending and descending standard stairs |
+    | Obstacle Avoidance | Real-time depth-based avoidance |
+  </Tab>
+</Tabs>
+
+## Battery & Power
+
+| Parameter | Value |
+|---|---|
+| Battery Type | Lithium-ion |
+| Runtime | ~40 minutes (typical operation) |
+| Charging | External charger (DC) |
+| Hot-Swap | No |
+| Connectivity | WiFi 6 · Bluetooth 5.0 |
+
+<Warning>
+  The ~40-minute runtime is the most significant operational constraint of the CyberDog 2. For research or demonstration sessions requiring longer continuous operation, plan for battery rotation with spare packs. Intensive compute tasks (running heavy neural networks on the Jetson) and high-speed locomotion both reduce runtime further.
+</Warning>
+
+## Use Cases
+
+<CardGroup cols={2}>
+  <Card title="AI & Perception Research" icon="microchip">
+    The Jetson Xavier NX GPU, RealSense depth camera, and LiDAR make CyberDog 2 a capable platform for computer vision, SLAM algorithm development, and navigation policy research — at a price point accessible to individual researchers.
+  </Card>
+  <Card title="Human-Robot Interaction" icon="hand-wave">
+    The 7-DOF expressive head, face recognition, gesture control, and emotion expression features make CyberDog 2 uniquely suited for HRI studies — including social robotics, companion robot research, and affective computing experiments.
+  </Card>
+  <Card title="ROS2 Development & Education" icon="graduation-cap">
+    Full ROS2 compatibility and an open-source SDK make CyberDog 2 an excellent teaching platform for robotics students learning the modern ROS2 ecosystem, sensor fusion, and robot control in a physically engaging format.
+  </Card>
+  <Card title="Consumer Enthusiast & Maker" icon="screwdriver-wrench">
+    Makers and enthusiasts use the open firmware to add custom sensors, build novel interaction modes, 3D-print accessory mounts, and integrate CyberDog 2 into smart-home and creative installation projects.
+  </Card>
+</CardGroup>
+
+<Note>
+  The CyberDog 2 is priced at approximately **$3,000 USD** and is available through Xiaomi's official channels. Availability varies by region — check [Xiaomi's official website](https://www.mi.com) or authorised distributors for purchase options in your country. The open-source SDK and firmware are available on [Xiaomi's GitHub](https://github.com/MiRoboticsLab).
+</Note>

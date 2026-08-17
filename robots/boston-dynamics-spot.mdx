@@ -1,0 +1,183 @@
+---
+title: "Boston Dynamics Spot: Industrial Quadruped Robot Guide"
+sidebarTitle: "Spot"
+description: "Spot is Boston Dynamics' battle-tested industrial quadruped, trusted across oil & gas, construction, and public safety for autonomous inspection."
+---
+
+Spot is Boston Dynamics' flagship quadruped robot, purpose-built for industrial environments where reliability, autonomy, and payload flexibility are non-negotiable. Unlike consumer quadrupeds, Spot is engineered to operate in GPS-denied facilities, on unstructured terrain, up stairs, and in conditions where data quality, uptime, and safety certification matter more than price. From oil rigs to nuclear plants to construction sites, Spot is the quadruped platform organisations trust for long-term autonomous operations.
+
+## Quick Specs
+
+| Specification | Value |
+|---|---|
+| Mass | 32.5 kg |
+| Standing Height | 84 cm |
+| Body Length | 110 cm |
+| Top Speed | 1.6 m/s |
+| Payload Capacity | 14 kg |
+| Degrees of Freedom | 12 active DOF |
+| Battery Runtime | ~90 minutes per charge |
+| Battery Type | Hot-swappable |
+| Max Slope | 30 degrees |
+| Stair Climbing | Yes |
+| IP Rating | IP54 |
+| Enterprise Price | ~$75,000 USD |
+
+## Variants
+
+Boston Dynamics offers Spot in several configurations designed for different operational needs.
+
+| Variant | Key Differentiator |
+|---|---|
+| **Spot** | Core quadruped platform, teleoperation and SDK access |
+| **Spot Enterprise** | Enhanced autonomy, Orbit cloud platform integration, fleet management |
+| **Spot with Arm** | 6-DOF manipulation arm for valve turning, object interaction, and door opening |
+
+## Hardware
+
+<Tabs>
+  <Tab title="Body & Structure">
+    Spot's body is constructed from an aerospace-grade aluminium and polymer composite frame, designed to survive repeated drops, collisions, and harsh environmental conditions. The IP54 rating provides protection from dust ingress and water splashes in all directions, making Spot suitable for outdoor industrial sites in most weather conditions.
+
+    | Parameter | Detail |
+    |---|---|
+    | Body Length | 110 cm |
+    | Standing Height | 84 cm |
+    | Mass | 32.5 kg |
+    | IP Rating | IP54 (dust-protected, splash-resistant) |
+    | Operating Temperature | -20 °C to 45 °C |
+    | Max Slope | 30 degrees |
+    | Stair Climbing | Yes (standard stair configurations) |
+    | Primary Materials | Aluminium alloy, structural polymer |
+
+    Spot can recover autonomously from falls, navigate narrow corridors, step over obstacles up to ~30 cm, and climb stairs that conform to standard building codes.
+  </Tab>
+  <Tab title="Legs & Joints">
+    Each of Spot's four legs provides 3 active degrees of freedom, totalling 12 DOF across the platform. The leg geometry is optimised for stability across rough terrain and slopes rather than maximum speed.
+
+    | Joint | Function |
+    |---|---|
+    | Hip Ab/Ad | Lateral leg placement for balance |
+    | Hip Flex/Ext | Forward and backward stride |
+    | Knee Flex/Ext | Ground clearance and shock absorption |
+
+    Boston Dynamics' proprietary joint design emphasises robustness and shock tolerance. The legs can absorb unexpected impacts — such as being kicked or pushed — without falling, thanks to real-time reactive balance controllers running at high frequency.
+  </Tab>
+</Tabs>
+
+## Actuation
+
+Spot uses **custom proprietary electric actuators** designed in-house by Boston Dynamics. The exact specifications are not publicly disclosed, but the system combines high-torque motors with embedded joint-level control loops to deliver precise, compliant motion across all operating conditions.
+
+| Parameter | Value |
+|---|---|
+| Actuator Type | Custom proprietary electric |
+| Torque Sensing | Yes — per joint |
+| Compliance | Active impedance control |
+| Joint Controllers | High-frequency embedded controllers |
+| Backdrivability | Moderate (optimised for robustness) |
+
+<Info>
+  Boston Dynamics' actuator designs have been refined across decades of research and multiple robot generations (BigDog, LS3, Spot). The result is a drivetrain optimised for durability and field reliability rather than low-cost replaceability.
+</Info>
+
+## Sensors & Compute
+
+<Tabs>
+  <Tab title="Sensors">
+    Spot's sensor suite delivers full 360° situational awareness from the factory, with additional payload slots for mission-specific sensors.
+
+    | Sensor | Details | Coverage |
+    |---|---|---|
+    | Stereo Camera Pairs | 5 pairs (front, rear, left, right, rear-down) | 360° |
+    | Depth Sensors | Structured-light depth sensing per camera pair | 360° |
+    | IMU | High-rate 6-axis IMU | Onboard |
+    | Optional LiDAR | Third-party lidar via payload port | User-added |
+    | Optional Thermal Camera | FLIR thermal via payload port | User-added |
+    | Optional Gas Sensors | Industrial gas detection payloads | User-added |
+    | Arm Camera (Spot Arm) | Wrist-mounted RGB + depth camera | Arm tip |
+
+    The five stereo camera pairs provide overlapping depth coverage with no blind spots at walking speed — a deliberate design choice that allows Spot to navigate autonomously without relying on external infrastructure.
+  </Tab>
+  <Tab title="Compute">
+    | Component | Detail |
+    |---|---|
+    | Onboard Computer | Boston Dynamics proprietary compute module |
+    | Software Stack | Spot Core (navigation, SLAM, API server) |
+    | Payload Computer (optional) | Spot CORE I/O — additional compute module |
+    | Connectivity | WiFi 5 (802.11ac), optional LTE/5G payload |
+    | Payload Interface | Ethernet + power through payload rail |
+    | Cloud Platform | Boston Dynamics Orbit |
+
+    The optional **Spot CORE I/O** payload computer gives you an independent compute node co-located on the robot, with GPU acceleration available, for running your own inference workloads independently of Spot's main navigation computer.
+  </Tab>
+</Tabs>
+
+## Software & AI
+
+<Tabs>
+  <Tab title="SDK & API">
+    Boston Dynamics provides a fully documented SDK for Spot, enabling both Python application development and REST-based integration for enterprise systems.
+
+    | Feature | Detail |
+    |---|---|
+    | SDK Language | Python (primary), gRPC (protocol) |
+    | API Style | REST + gRPC over WiFi or Ethernet |
+    | ROS Support | ROS 1 & ROS 2 (official Boston Dynamics packages) |
+    | Autonomy API | GraphNav (waypoint-based autonomous navigation) |
+    | Manipulation API | Spot Arm SDK (grasp, push, pull, open doors) |
+    | Data Collection API | Mission Recorder, Autowalk |
+    | Simulation | Spot simulated in Isaac Sim, Gazebo |
+
+    You write Python missions that call the Spot SDK's `RobotCommandClient`, `GraphNavClient`, and `MissionClient` interfaces. The SDK handles all low-level state machine transitions, leaving you free to focus on mission logic.
+  </Tab>
+  <Tab title="Autonomy Features">
+    | Feature | Description |
+    |---|---|
+    | GraphNav | Record a route once; replay it fully autonomously |
+    | Autowalk | Tablet-based mission creation without coding |
+    | SLAM Mapping | Onboard simultaneous localisation and mapping |
+    | Obstacle Avoidance | Real-time avoidance during autonomous missions |
+    | Teleoperation | Low-latency manual control via tablet or web UI |
+    | Boston Dynamics Orbit | Cloud-based fleet management, scheduling, data review |
+    | Payload Mission Actions | Trigger cameras, sensors, or custom scripts at waypoints |
+
+    **GraphNav** is particularly powerful for inspection use cases: you walk Spot through a facility once, recording the route and annotating action points (e.g., "take a thermal image here"), and Spot replays that mission autonomously on a schedule without any additional human guidance.
+  </Tab>
+</Tabs>
+
+## Battery & Power
+
+| Parameter | Value |
+|---|---|
+| Battery Type | Custom lithium-ion |
+| Runtime | ~90 minutes (typical mission load) |
+| Hot-Swap | Yes — swap battery without powering down |
+| Charging Time | ~60 minutes to full |
+| Payload Power | Up to 150 W supplied to payload rail |
+| Low-Battery Behaviour | Autonomous return to dock or safe shutdown |
+
+<Tip>
+  Hot-swap batteries are critical for continuous-operation inspection deployments. With a small stock of charged batteries, you can run Spot through back-to-back shifts without downtime — a key advantage over competitors that require full shutdowns to change packs.
+</Tip>
+
+## Use Cases
+
+<CardGroup cols={2}>
+  <Card title="Industrial Inspection" icon="industry">
+    Spot autonomously walks predefined routes through oil refineries, chemical plants, and power stations, capturing thermal, visual, and acoustic data at scheduled intervals to detect anomalies before they become failures.
+  </Card>
+  <Card title="Construction Progress Monitoring" icon="helmet-safety">
+    Construction firms deploy Spot to scan job sites daily, generating 3D point clouds and progress reports that compare actual build state against BIM models — without putting surveyors in hazardous areas.
+  </Card>
+  <Card title="Public Safety & Defence" icon="shield">
+    Police and military units use Spot for remote reconnaissance of potentially dangerous environments, IED assessment, and CBRN (chemical, biological, radiological, nuclear) survey missions.
+  </Card>
+  <Card title="Research & Academia" icon="flask">
+    Universities and research labs use the Spot SDK and ROS integration to develop next-generation locomotion algorithms, manipulation research, and human-robot interaction studies on a reliable, reproducible hardware base.
+  </Card>
+</CardGroup>
+
+<Note>
+  Spot is an **enterprise product** priced at approximately **$75,000 USD** for the base platform. Boston Dynamics sells directly to businesses and research institutions — it is not available for individual consumer purchase. Contact [Boston Dynamics](https://www.bostondynamics.com/spot) to discuss licensing, leasing, or procurement options for your organisation.
+</Note>

@@ -1,0 +1,65 @@
+---
+title: "Perception Systems: How Quadruped Robots See the World"
+sidebarTitle: "Perception"
+description: "Explore how quadruped robots use cameras, LiDAR, and deep learning to map their environment, detect objects, and navigate autonomously."
+---
+
+Perception is what transforms a mobile robot into an autonomous one. A robot that can only follow pre-programmed joint trajectories is limited to environments that exactly match its programming; a robot that can perceive and model its environment adapts to the unexpected. By combining raw sensor data with deep learning, quadruped robots can map complex environments, identify obstacles, recognize objects of interest, and make navigation decisions without human input — enabling deployments in dynamic, unstructured spaces where pre-mapping is impractical.
+
+## SLAM: Simultaneous Localization and Mapping
+
+SLAM is the core capability that allows a robot to build a map of an unknown environment while simultaneously tracking its own location within that map. It is the foundation of autonomous navigation: without SLAM, the robot cannot know where it is, and without knowing where it is, it cannot reliably plan routes or return to previously visited locations.
+
+**LiDAR SLAM** uses a spinning or solid-state laser scanner to generate precise 3D point clouds of the surroundings. By aligning successive point clouds (a process called scan matching) and fusing the result with IMU data, the robot builds a dense, accurate 3D map in real time. LiDAR SLAM is robust to lighting changes and produces metrically accurate maps, making it the preferred approach for industrial inspection. Widely used frameworks include:
+
+- **LOAM (Lidar Odometry and Mapping)** and its derivatives (LeGO-LOAM, LIO-SAM): high-accuracy odometry and mapping from spinning LiDAR
+- **Cartographer** (Google): a 2D/3D SLAM system with robust loop closure detection
+
+**Visual SLAM** replaces or supplements LiDAR with cameras. It extracts visual features (corners, edges, distinctive textures) from each frame, tracks them across frames to estimate camera motion, and uses loop closure detection to correct accumulated drift when the robot revisits a known area. Visual SLAM is lighter and cheaper than LiDAR-based approaches and works well in textured indoor environments. Key frameworks include:
+
+- **ORB-SLAM3**: a feature-based monocular, stereo, and RGB-D SLAM system that supports map reuse and multi-session mapping
+- **OpenVINS**: a filter-based visual-inertial odometry system optimized for real-time embedded deployment
+
+## Object Detection and Segmentation
+
+Once the robot knows where it is, it needs to understand what is around it. Deep learning-based detection and segmentation networks process camera frames to identify and classify objects in the robot's environment.
+
+<Accordion title="Real-Time Object Detection">
+  **YOLO-class networks** (YOLOv8, YOLOv9, and their successors) are the standard for real-time detection on quadruped onboard compute. They process a full camera frame in a single neural network pass and return bounding boxes with class labels and confidence scores at 20–60 frames per second on modern edge AI accelerators. You can fine-tune these networks on your own domain-specific dataset — detecting specific equipment, hazards, or labels relevant to your deployment — using the manufacturer's training pipeline.
+</Accordion>
+
+<Accordion title="Semantic Segmentation">
+  Semantic segmentation classifies every pixel in an image as belonging to a category (floor, wall, stairs, vegetation, water, equipment). For locomotion, this is valuable for **terrain classification**: the robot can identify grass, gravel, wet surfaces, and stairs before stepping on them, allowing the motion planner to pre-select the appropriate gait rather than reacting after the fact. Lightweight encoder-decoder architectures (MobileNetV3 + DeepLabV3) run at real-time rates on embedded GPUs.
+</Accordion>
+
+<Accordion title="Instance Segmentation">
+  Instance segmentation extends semantic segmentation by distinguishing individual object instances within a class — not just "there is a valve here" but "here are three separate valves at these exact positions and orientations." This precision is required for manipulation: the arm controller needs to know the exact 3D pose of a grasp target, not just its approximate location. Mask R-CNN and more recent transformer-based architectures handle this task, though they are more computationally demanding than detection-only networks.
+</Accordion>
+
+## Depth Estimation
+
+Perceiving the 3D structure of the environment — not just its appearance — requires a sensor or algorithm that produces per-pixel depth measurements. Three technologies are in common use on quadruped platforms.
+
+| Technology | Range | Accuracy | Cost | Best For |
+|---|---|---|---|---|
+| Stereo cameras | 0.3–20 m | Medium | Low | General navigation, cost-sensitive deployments |
+| Structured light | 0.1–5 m | High | Medium | Close-range manipulation, indoor use |
+| LiDAR | 0.1–100 m | Very high | High | Outdoor mapping, long-range obstacle detection |
+
+**Stereo cameras** use two horizontally offset cameras to compute depth via triangulation — the same principle as human binocular vision. They work in any lighting condition where the cameras can see texture, are passive (require no emitter), and are relatively inexpensive. Accuracy degrades at range and on textureless surfaces.
+
+**Structured light** (used in devices like the Intel RealSense D4xx series) projects a known infrared pattern onto the scene and measures how the pattern deforms over surfaces to recover depth. It is highly accurate at close range and works on untextured surfaces, but the projected pattern is washed out by bright sunlight — limiting outdoor use.
+
+**LiDAR** uses pulsed laser ranging to produce precise 3D point clouds at range. It is unaffected by ambient lighting, provides the highest absolute accuracy, and supports the longest operational range. It is also the most expensive option and adds the most weight — trade-offs that matter on a battery-powered mobile platform.
+
+## Terrain Classification
+
+Knowing that an obstacle exists is not enough — the robot also needs to know what kind of surface it is about to traverse. Terrain classification combines visual and proprioceptive information to assign a terrain type to each region of the environment.
+
+The classification pipeline typically works as follows: a semantic segmentation network labels each pixel in the depth image as a terrain category. Those labels are projected into the 3D terrain map using the known sensor pose. The motion planner queries the terrain map ahead of each footstep and selects a gait mode appropriate for the detected surface — reducing speed on gravel, switching to static walk on stairs, increasing foot-lift height on uneven ground.
+
+On platforms with proprioceptive torque sensing, terrain classification also runs in the feedback direction: unexpected foot contact forces (harder or softer than expected, at the wrong timing) trigger terrain adaptation even when the visual pipeline has not yet classified the surface ahead.
+
+<Tip>
+  Sensor fusion — combining LiDAR point clouds with camera-based semantic labels — produces substantially more robust perception than either sensor alone. LiDAR provides accurate geometry even in poor lighting; cameras provide semantic richness (grass vs. gravel looks the same in a point cloud) that geometry alone cannot supply. If your deployment involves mixed indoor/outdoor operation or variable lighting, invest in a platform with both sensor modalities rather than relying on cameras alone.
+</Tip>

@@ -1,0 +1,176 @@
+---
+title: "Unitree Go2: Consumer Quadruped Robot Specs & Guide"
+sidebarTitle: "Unitree Go2"
+description: "The Unitree Go2 is a lightweight consumer and research quadruped with AI capabilities, 3.5 m/s top speed, and a sub-$2,000 starting price."
+---
+
+The Unitree Go2 is a compact, agile quadruped robot aimed at consumers, hobbyists, and researchers who want serious robotics capability without an enterprise price tag. Built around quasi-direct-drive (QDD) actuators and an onboard AI stack, the Go2 delivers dynamic locomotion, real-time obstacle avoidance, and an open SDK — making it one of the most accessible platforms for legged-robot development available today.
+
+## Quick Specs
+
+| Specification | Value |
+|---|---|
+| Mass | 15 kg |
+| Standing Height | ~60 cm |
+| Body Length | ~70 cm |
+| Top Speed | 3.5 m/s (Air/Pro) · 5 m/s (Edu) |
+| Payload Capacity | 6 kg (Air) · 8 kg (Edu) |
+| Degrees of Freedom | 12 (3 per leg) |
+| Peak Joint Torque | 45 Nm |
+| Battery Capacity | 8,000 mAh lithium |
+| Typical Runtime | ~2 hours |
+| IP Rating | IP67 |
+| Starting Price | ~$1,600 (Air) |
+
+## Variants
+
+The Go2 ships in three configurations. Choose the tier that matches your use case.
+
+| Variant | Target User | Key Additions |
+|---|---|---|
+| **Go2 Air** | Consumer / hobbyist | Base sensors, standard compute |
+| **Go2 Pro** | Enthusiast / light research | Enhanced camera array, improved processing |
+| **Go2 Edu** | Research / education | LiDAR, optional NVIDIA Jetson, full SDK access |
+
+## Hardware
+
+<Tabs>
+  <Tab title="Body & Structure">
+    The Go2 frame is constructed from high-strength aluminium alloy with polymer composite panels, keeping total mass at 15 kg while maintaining structural rigidity during dynamic manoeuvres like bounding and back-flips.
+
+    | Parameter | Detail |
+    |---|---|
+    | Body Length | ~70 cm |
+    | Standing Height | ~60 cm |
+    | Leg Configuration | 4 legs · 3 joints each |
+    | Total DOF | 12 active degrees of freedom |
+    | Primary Materials | Aluminium alloy, engineering polymer |
+    | IP Rating | IP67 (dust-tight, immersion up to 1 m) |
+    | Supported Gaits | Trot, bound, walk |
+
+    The IP67 rating means the Go2 can operate in rain, dusty outdoor environments, and even shallow water crossings without risk of ingress damage.
+  </Tab>
+  <Tab title="Legs & Joints">
+    Each of the four legs contains three rotary joints: hip abduction/adduction, hip flexion/extension, and knee flexion/extension. This 3-DOF-per-leg layout is the standard configuration for dynamic quadrupeds and enables the full range of gaits the Go2 supports.
+
+    | Joint | Range of Motion | Peak Torque |
+    |---|---|---|
+    | Hip Ab/Ad | ±45° | 45 Nm |
+    | Hip Flex/Ext | ±120° | 45 Nm |
+    | Knee Flex/Ext | 0°–150° | 45 Nm |
+
+    The symmetric leg design means all four legs are interchangeable, simplifying spare-parts management for research labs.
+  </Tab>
+</Tabs>
+
+## Actuation
+
+The Go2 uses **quasi-direct-drive (QDD) motors** — a low-gear-ratio design that gives each joint both high backdrivability and integrated torque sensing. This architecture is what allows the robot to absorb unexpected impacts compliantly rather than stalling or damaging the drivetrain.
+
+| Parameter | Value |
+|---|---|
+| Actuator Type | Quasi-direct-drive (QDD) |
+| Peak Torque per Joint | 45 Nm |
+| Torque Sensing | Yes — integrated per joint |
+| Backdrivability | High (low gear ratio) |
+| Gear Ratio | Low-reduction planetary |
+
+<Tip>
+  The QDD actuator design makes the Go2 an excellent platform for whole-body control (WBC) and reinforcement-learning research, because you can read joint torques directly and the joints respond predictably to torque commands.
+</Tip>
+
+## Sensors & Compute
+
+<Tabs>
+  <Tab title="Sensors">
+    | Sensor | Details | Variants |
+    |---|---|---|
+    | Front Depth Camera | Structured-light / stereo depth | All |
+    | Fisheye Cameras | ×3, wide-angle peripheral vision | All |
+    | Ultrasonic Sensors | Short-range proximity detection | All |
+    | 3D LiDAR | Mid-range lidar unit | Edu only |
+    | IMU | 6-axis inertial measurement unit | All |
+    | Foot Contact Sensors | Per-foot contact detection | All |
+
+    The combination of the front depth camera, three fisheye cameras, and ultrasonic sensors gives the base model a full surround-awareness picture adequate for indoor navigation and outdoor trail walking. The Edu variant adds LiDAR for accurate metric mapping.
+  </Tab>
+  <Tab title="Compute">
+    | Component | Go2 Air / Pro | Go2 Edu |
+    |---|---|---|
+    | Onboard CPU | ARM-based SoC | ARM-based SoC |
+    | Onboard GPU | Integrated GPU | Integrated GPU |
+    | Optional Accelerator | — | NVIDIA Jetson (Xavier / Orin) |
+    | Connectivity | WiFi 5, Bluetooth | WiFi 5, Bluetooth |
+    | Developer Ports | USB, Ethernet | USB, Ethernet, PCIe |
+
+    The Edu variant's optional NVIDIA Jetson module unlocks GPU-accelerated inference for tasks like real-time semantic segmentation, transformer-based navigation policies, and custom neural network deployment.
+  </Tab>
+</Tabs>
+
+## Software & AI
+
+<Tabs>
+  <Tab title="SDK & Programming">
+    Unitree ships the **Unitree SDK2** for the Go2, supporting both Python and C++ interfaces. The SDK exposes low-level joint control, state estimation, and high-level motion command APIs.
+
+    | Feature | Detail |
+    |---|---|
+    | SDK Name | Unitree SDK2 |
+    | Supported Languages | Python, C++ |
+    | ROS Support | ROS 1 & ROS 2 (community packages) |
+    | Motion API | High-level gait commands + low-level joint control |
+    | Simulation | Unitree Sim, Mujoco, Isaac Gym compatible |
+    | Open Source | Partial (SDK open-source; firmware closed) |
+
+    You can send velocity commands, trigger specific gaits, read full joint-state feedback, and implement custom whole-body controllers through the SDK2 interface.
+  </Tab>
+  <Tab title="Autonomy & AI Features">
+    The Go2's onboard AI stack provides a set of ready-to-use autonomous behaviours out of the box, with the ability to extend them through the SDK.
+
+    | Feature | Description |
+    |---|---|
+    | Obstacle Avoidance | Real-time depth-camera-based avoidance |
+    | Path Planning | Onboard trajectory planning |
+    | AI Voice Interaction | Natural language voice commands |
+    | Follow Mode | Person-following using camera tracking |
+    | Back-Flip | Pre-programmed dynamic acrobatic move |
+    | Stair Climbing | Supported on all variants |
+    | Pose Control | Lean, stretch, and posture commands |
+  </Tab>
+</Tabs>
+
+## Battery & Power
+
+| Parameter | Value |
+|---|---|
+| Battery Type | Lithium-ion |
+| Capacity | 8,000 mAh |
+| Typical Runtime | ~2 hours (normal operation) |
+| Charging Time | ~1 hour (fast charge) |
+| Hot-Swap | No (requires power-down to swap) |
+| Low-Battery Behaviour | Auto-return or safe sit-down |
+
+<Note>
+  Runtime varies significantly with terrain and gait. High-speed bounding or continuous stair climbing can reduce runtime to under 60 minutes, while slow walking on flat ground can extend it beyond the 2-hour nominal figure.
+</Note>
+
+## Use Cases
+
+<CardGroup cols={2}>
+  <Card title="Academic Research" icon="flask">
+    The open SDK2, ROS2 compatibility, and optional Jetson compute make the Go2 Edu a popular platform for legged locomotion research, reinforcement learning, and whole-body control experiments at universities worldwide.
+  </Card>
+  <Card title="STEM Education" icon="graduation-cap">
+    The Air and Pro variants are used in university robotics courses and maker spaces as an affordable, hands-on introduction to legged robot programming and control theory.
+  </Card>
+  <Card title="Inspection & Surveying" icon="magnifying-glass">
+    With LiDAR and payload capacity, the Go2 Edu supports lightweight inspection payloads — thermal cameras, gas sensors, or GNSS antennas — for small-scale outdoor survey tasks.
+  </Card>
+  <Card title="Consumer & Entertainment" icon="star">
+    The base Go2 Air is designed for enthusiasts who want a responsive, programmable robotic companion with AI voice interaction and dynamic movement capabilities right out of the box.
+  </Card>
+</CardGroup>
+
+<Note>
+  The Go2 Air starts at approximately **$1,600 USD** and the Edu variant reaches approximately **$8,700 USD**. Pricing and availability vary by region and distributor. Check the [Unitree Robotics website](https://www.unitree.com) for current pricing and authorised resellers in your country.
+</Note>

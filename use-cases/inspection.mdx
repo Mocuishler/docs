@@ -1,0 +1,55 @@
+---
+title: "Industrial Inspection with Quadruped Robots"
+sidebarTitle: "Inspection"
+description: "Learn how Spot, ANYmal, and other quadruped robots automate inspection in oil & gas, utilities, and chemical plants — reducing human exposure to hazards."
+---
+
+Industrial inspection is the most commercially mature use case for quadruped robots. Platforms like Boston Dynamics Spot and ANYbotics ANYmal are deployed today at oil & gas facilities, chemical plants, power stations, and mines — completing repetitive inspection rounds that previously required human workers to enter hazardous environments on a daily or weekly basis. The combination of legged mobility, modular sensor payloads, and increasingly autonomous mission planning has made the business case for robotic inspection compelling across a wide range of industries.
+
+## Why Quadrupeds for Inspection?
+
+Inspection environments are rarely flat, clean, or predictable. Quadruped robots address the practical constraints that make wheeled and aerial alternatives fall short:
+
+- **Stairs and grating** — legged platforms navigate the access stairs, grated walkways, and uneven terrain common in industrial facilities. Wheeled robots cannot reliably traverse these surfaces; drones cannot safely operate in enclosed or explosive-atmosphere spaces.
+- **Sensor payload capacity** — quadrupeds carry 2–14 kg of inspection payloads depending on the platform, enough to support thermal cameras, gas detectors, acoustic sensors, and pan-tilt-zoom cameras simultaneously.
+- **Autonomous scheduling** — modern inspection platforms support mission planning that enables 24/7 autonomous operation, including scheduled inspection rounds outside business hours with no human oversight required at the facility.
+- **Data consistency** — a robot follows exactly the same path, at the same speed, with the same sensor orientation, on every mission. This consistency dramatically improves trend analysis and anomaly detection compared to human inspection, which varies by individual, fatigue, and environmental conditions.
+
+## What Inspection Robots Can Do
+
+A well-equipped quadruped inspection platform can perform a wide range of monitoring and data-collection tasks in a single autonomous mission:
+
+- **Analog and digital gauge reading** — optical character recognition and needle-reading algorithms process gauge imagery in real time, logging readings to a central database and triggering alerts on out-of-range values.
+- **Gas leak detection** — with a photoionization detector (PID) or electrochemical sensor payload, the robot can continuously sample the atmosphere along its route and flag concentration spikes for operator review.
+- **Thermal anomaly detection** — a FLIR or equivalent thermal camera identifies hot spots on electrical panels, motors, heat exchangers, and pipework that may indicate impending failure or fire risk.
+- **Visual inspection of valves, pipelines, and equipment** — high-resolution cameras with controlled zoom and lighting document the physical state of equipment for maintenance records and regulatory compliance.
+- **Acoustic anomaly detection** — contact microphones or airborne acoustic sensors detect bearing fault signatures, steam leaks, and cavitation in pumps and compressors that are inaudible to human inspectors at a distance.
+- **3D facility mapping** — LiDAR-equipped platforms generate and continuously update 3D maps of the facility, enabling change detection and as-built documentation.
+
+## Case Study: Oil & Gas Facility
+
+<Accordion title="Read the full case study">
+**Challenge**
+
+A daily inspection round in an H₂S-present processing area required two trained workers, full personal protective equipment, a gas monitor, and buddy-system protocols. Each round took approximately four hours of worker time — including donning/doffing PPE, the inspection itself, and documentation. Over the course of a year, this represented hundreds of hours of worker exposure to hydrogen sulfide risk.
+
+**Solution**
+
+ANYmal was deployed on a scheduled autonomous inspection mission covering the same route, with a gas detection payload calibrated for H₂S, a thermal camera for heat exchanger monitoring, and a PTZ camera for visual gauge reading. Missions were scheduled three times per day, with data streamed live to the control room and logged to the plant's existing asset management system.
+
+**Outcome**
+
+Each autonomous inspection round completed in approximately 45 minutes — under one-third of the previous time. Human entry into the H₂S zone for routine inspection was eliminated entirely. Over the first six months of deployment, the robot detected two thermal anomalies and one minor H₂S concentration event that were investigated and resolved before escalating to reportable incidents.
+</Accordion>
+
+## Recommended Platforms
+
+Platform selection for inspection depends primarily on your environment's certification requirements, terrain complexity, and budget:
+
+- **ANYbotics ANYmal** — the preferred choice for hazardous-area deployments requiring ATEX Zone 1/2 or IECEx certification. Purpose-built for continuous autonomous inspection with a mature mission planning stack.
+- **Boston Dynamics Spot** — the most widely deployed industrial quadruped. Excellent general-purpose inspection platform with a large third-party payload and software ecosystem.
+- **Unitree Go2 Edu** — suitable for budget-conscious research, proof-of-concept deployments, and non-hazardous inspection environments. Not certified for explosive atmospheres.
+
+<Note>
+If you are deploying a quadruped robot in an area classified as potentially explosive — including Zone 0, Zone 1, or Zone 2 under ATEX, or Zone 0/1/2/20/21/22 under IECEx — the robot platform and all attached payloads must carry the appropriate certification. Operating uncertified equipment in classified areas may void insurance, violate regulatory requirements, and create serious safety risks. Verify your facility's area classification with your HSE team before selecting a platform.
+</Note>

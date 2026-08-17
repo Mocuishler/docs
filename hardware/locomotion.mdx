@@ -1,0 +1,72 @@
+---
+title: "Locomotion Systems: How Quadruped Robots Walk and Run"
+sidebarTitle: "Locomotion"
+description: "Discover how quadruped robots generate stable, dynamic movement across terrain — from gait patterns and leg kinematics to whole-body controllers."
+---
+
+Locomotion is the defining capability of a quadruped robot. Unlike wheeled or tracked platforms that depend on smooth, predictable surfaces, a legged robot can step over rocks, climb stairs, cross mud, and navigate the kind of unstructured terrain that real-world deployments demand. Understanding how that movement is generated — from the mathematical models that govern each joint to the high-level gait planner that decides where each foot lands — gives you the foundation to configure, deploy, and extend your robot's mobility.
+
+## Gait Patterns
+
+A gait is a coordinated sequence of leg movements that produces forward locomotion. Quadruped robots support multiple gaits, each optimized for a different trade-off between speed, stability, and energy efficiency.
+
+<Accordion title="Static Walk">
+  In a static walk, at least three feet remain on the ground at all times. The center of mass stays within the support polygon formed by those three contact points, making this the most statically stable gait available. The trade-off is speed — a static walk is slow by design, but it is the right choice when terrain is unpredictable and stability margins matter more than throughput. You will typically see this gait used on extremely rough ground or when the robot carries a heavy, sensitive payload.
+</Accordion>
+
+<Accordion title="Trot">
+  The trot is the workhorse gait for most industrial deployments. Diagonal leg pairs (front-left with rear-right, and front-right with rear-left) move together as a synchronized pair. This produces a smooth, efficient motion with only two feet on the ground at any moment. The trot is dynamically stable rather than statically stable, meaning the robot relies on its controller to maintain balance across the brief periods of reduced support. It strikes the best balance between speed, energy consumption, and terrain coverage, which is why it is the default gait on platforms like Spot and Go2.
+</Accordion>
+
+<Accordion title="Bound">
+  In a bound, the front pair of legs moves together and then the rear pair follows. This gait increases speed significantly but introduces pitch oscillations that challenge the balance controller. You will encounter the bound in robots transitioning toward higher-speed operation, though it demands more aggressive state estimation and tighter control loops than a trot.
+</Accordion>
+
+<Accordion title="Gallop">
+  The gallop is the fastest natural gait available to a quadruped. At peak speed, all four legs are briefly airborne simultaneously — the robot is effectively jumping forward. Maintaining stability at this speed requires a controller that can predict and react to contact events within milliseconds. Galloping is used in research platforms and competitive demonstrations; most industrial deployments operate below the speeds that require it.
+</Accordion>
+
+<Accordion title="Pronk">
+  A pronk launches all four legs off the ground at the same time, producing a vertical jump. While it looks dramatic, the pronk serves a practical purpose: clearing obstacles that cannot be stepped over, absorbing large vertical drops, and serving as the basis for more complex jumping behaviors. Platforms like Unitree Go2 and MIT Mini Cheetah use pronk-based primitives for stair jumping and gap crossing.
+</Accordion>
+
+<Accordion title="Stair Climbing Gait">
+  Stair climbing is not a single gait but a specialized behavior that blends a slow static walk with precise footstep planning. The robot uses depth sensors or a pre-built map to identify stair edges, then places each foot deliberately on the tread surface. Step height, tread depth, and handrail proximity all factor into the planner. Modern platforms handle standard building stairs (up to ~20 cm rise) reliably in autonomous mode.
+</Accordion>
+
+## Kinematics
+
+Kinematics describes the geometry of motion — how joint angles map to foot positions and vice versa — without considering the forces involved.
+
+**Forward kinematics** answers the question: *given the current angles of every joint in a leg, where is the foot in space?* You chain together the geometric transforms for each link (hip, thigh, calf) using Denavit-Hartenberg parameters or equivalent methods, and the result is the 3D position of the foot relative to the robot's body frame. Forward kinematics is fast to compute and is used continuously by the state estimator to track foot contact positions.
+
+**Inverse kinematics (IK)** runs the problem in reverse: *given a desired foot position in space, what joint angles are required to reach it?* IK is what the motion planner calls every time it wants to place a foot at a specific location. Because a three-joint leg has an analytical IK solution (a closed-form equation rather than an iterative search), quadruped robots can solve IK in microseconds — fast enough to run inside a 1 kHz control loop without any performance penalty.
+
+Understanding IK helps you reason about the robot's **workspace** — the volume of space each foot can physically reach — and its limits. When you push the robot into configurations that approach joint limits or reach beyond the workspace, the controller will clip or reject the target rather than attempt an impossible pose.
+
+## Dynamic vs Static Stability
+
+A statically stable robot can freeze in place at any point during its gait and remain balanced. A dynamically stable robot cannot — it is always in the process of falling slightly and catching itself with the next footstep. Static stability is inherently limiting: it forces the robot to move slowly and constrains gait choices.
+
+Modern platforms like Boston Dynamics Spot and Unitree Go2 operate dynamically. Their whole-body controllers model the robot as an inverted pendulum and continuously predict where the center of mass will be several timesteps into the future, adjusting footstep timing and placement to intercept any impending fall. This approach unlocks higher speeds, more natural gaits, and the ability to recover from external disturbances — a push, a slipping foot, a collision — that would topple a statically-controlled machine.
+
+The practical implication for you as a developer or operator is that dynamic robots tolerate disturbances gracefully but require their control software to be running and healthy at all times. A crashed controller process is far more dangerous on a dynamic platform than on a static one.
+
+## Terrain Handling
+
+Real deployments rarely happen on flat, clean floors. Your robot will encounter a range of surfaces, each presenting distinct challenges.
+
+| Terrain Type | Primary Challenge | How Modern Robots Adapt |
+|---|---|---|
+| Mud / soft soil | Foot sinkage changes contact timing | Force-based contact detection replaces position-based assumptions |
+| Gravel | Unpredictable micro-slips | Slip detection via joint torque sensing; conservative foot placement |
+| Snow / ice | Low friction, variable depth | Reduced speed, wider stance, increased joint compliance |
+| Stairs | Precise foot placement required | Depth-sensor-guided footstep planner, slow static gait |
+| Ramps | Altered body pitch affects balance | Body pose controller adjusts trunk pitch to maintain level gaze |
+| Tall grass | Occluded terrain, hidden obstacles | Proprioceptive terrain estimation supplements visual inputs |
+
+The key enabler across all of these is **proprioceptive feedback** — the robot's ability to sense contact forces and joint torques at each leg. When a foot touches something unexpected (a rock hidden under leaves, a patch of ice), the torque sensors detect the anomaly within milliseconds and the controller reacts before the robot loses balance.
+
+<Tip>
+  For industrial inspection deployments — refineries, power plants, construction sites — enable terrain-adaptive gait switching in your mission configuration. Setting the planner to automatically switch between trot (open ground) and static walk (confined or cluttered areas) significantly improves both reliability and operator confidence during live missions.
+</Tip>

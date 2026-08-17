@@ -1,0 +1,81 @@
+---
+title: "Reinforcement Learning for Quadruped Locomotion"
+sidebarTitle: "Reinforcement Learning"
+description: "Learn how reinforcement learning trains quadruped robots to walk, run, and recover from falls — and how sim-to-real transfer bridges the gap."
+---
+
+Reinforcement learning (RL) has become one of the most powerful tools for training quadruped locomotion policies. Instead of hand-crafting gait controllers — writing explicit equations that specify how each joint should move at each phase of a stride — RL allows a robot to discover efficient movement through trial and error in simulation, then transfer those skills to the real world. The result is controllers that are more robust, more adaptable, and capable of emergent behaviors that no human engineer would have thought to program explicitly.
+
+## Why RL for Legged Robots?
+
+Traditional model-based controllers — MPC, WBC — are excellent at what they are designed for, but they have a fundamental limitation: they can only do what their designer anticipated. The controller's behavior is bounded by the accuracy of its internal model and the completeness of its hand-coded logic. When reality deviates from the model — a foot slips on unexpected mud, a gust of wind hits the robot sideways, a leg actuator begins to degrade — the controller has no principled way to adapt beyond its designed envelope.
+
+Reinforcement learning addresses this limitation in three ways:
+
+- **Discovery of emergent behaviors**: an RL agent is not constrained to produce pre-specified motion patterns. It explores the space of possible joint commands and discovers strategies that work, including strategies that would be difficult or unintuitive to derive analytically.
+- **Robustness by design**: because RL training exposes the policy to thousands of variations — different terrain heights, different payloads, random perturbations — the resulting policy has encountered and learned to handle a much wider range of conditions than a hand-coded controller.
+- **Generalization across terrain**: a single RL policy trained across diverse simulated terrain can generalize to real-world surfaces it has never seen, adapting its footstep timing and force profiles to match terrain properties it infers from proprioceptive feedback.
+
+## Training Pipeline
+
+Training a quadruped locomotion policy with RL follows a well-established pipeline. Each step builds on the previous one.
+
+<Steps>
+  <Step title="Massively Parallel Simulation">
+    Launch thousands of independent robot instances simultaneously in a GPU-accelerated physics simulator. NVIDIA Isaac Gym (now Isaac Lab) enables 4,000–10,000 parallel robot environments on a single high-end GPU, reducing training time from weeks to hours. MuJoCo is the alternative for higher physical accuracy at lower parallelism. Each simulated robot independently explores the policy space, generating experience data at a rate no physical robot could match.
+  </Step>
+  <Step title="Reward Function Design">
+    Define a reward function that encodes what good locomotion looks like. A typical locomotion reward combines:
+    - **Tracking reward**: how closely the robot's actual velocity matches the commanded velocity
+    - **Energy penalty**: penalize high joint torques and velocities to encourage efficient motion
+    - **Stability reward**: penalize body roll, pitch, and height deviation from nominal
+    - **Smoothness penalty**: penalize jerky joint accelerations that would cause mechanical wear
+    - **Survival bonus**: a small per-timestep reward for staying upright, which discourages the policy from falling to terminate episodes early
+  </Step>
+  <Step title="Domain Randomization">
+    Randomize physical parameters across episodes to prevent the policy from overfitting to the simulator's exact dynamics. Parameters typically randomized include: floor friction, robot mass, motor strength, joint damping, payload weight, terrain roughness, and external push forces. A policy trained with broad domain randomization develops an implicit internal model that is robust to the mismatch between simulation and reality.
+  </Step>
+  <Step title="Policy Training">
+    Train the neural network policy using a model-free RL algorithm — Proximal Policy Optimization (PPO) is the standard choice for locomotion — until the reward converges. The policy network typically takes ~50 proprioceptive observations as input (joint positions, velocities, IMU readings, previous actions) and outputs target joint positions or torques. Training runs for tens of millions of timesteps, which on a GPU cluster takes 1–8 hours.
+  </Step>
+  <Step title="Real-World Deployment">
+    Transfer the trained policy to the physical robot. Run the same neural network at 50–100 Hz onboard, feeding it real sensor observations and executing its joint commands through the low-level controller. If domain randomization was broad enough, the policy typically walks on the first attempt, with fine-tuning done through additional sim-to-real adaptation steps if needed.
+  </Step>
+</Steps>
+
+## Sim-to-Real Transfer
+
+The sim-to-real gap is the central challenge in applying RL to real robots. Simulation is never a perfect replica of reality: contact dynamics are simplified, actuator behavior is approximated, and the sensor noise model may differ from real hardware. A policy trained to exploit simulator-specific quirks will fail catastrophically when deployed on the real robot.
+
+The field has converged on three complementary techniques for closing this gap:
+
+<Accordion title="Domain Randomization">
+  As described in the training pipeline, domain randomization trains the policy across a distribution of simulated environments broad enough to include the real world as one sample. When the policy is deployed on hardware, it has already learned to handle variations at least as large as the sim-to-real gap. This is the most widely used technique because it requires no additional real-world data collection.
+</Accordion>
+
+<Accordion title="System Identification">
+  System identification measures the real robot's physical parameters — actuator torque constants, joint damping, link masses — and uses these values to tune the simulator before training begins. A more accurate simulator requires less domain randomization to bridge the remaining gap, resulting in policies with tighter tracking and better energy efficiency. System ID is especially important for new robot models where published specifications may differ from production hardware.
+</Accordion>
+
+<Accordion title="Actuator Modeling">
+  Actuator models capture the non-ideal behavior of real motors: torque saturation, velocity-dependent torque reduction, communication latency, and thermal derating. Embedding a realistic actuator model in the simulator — rather than assuming ideal torque-source joints — significantly improves the fidelity of the trained policy's behavior on hardware. Unitree's Legged Gym integration includes actuator network models trained from real hardware data that capture these effects with high accuracy.
+</Accordion>
+
+## Notable Research Milestones
+
+The field of RL for legged locomotion has advanced rapidly. The following results established the foundation that today's commercial platforms build on.
+
+| Year | Institution | Platform | Achievement |
+|---|---|---|---|
+| 2019 | UC Berkeley | Minitaur | First sim-to-real transfer of RL locomotion in challenging terrain |
+| 2020 | ETH Zurich | ANYmal | RL policy matches and exceeds MPC controller performance across diverse terrain |
+| 2021 | UC Berkeley / CMU | Unitree A1 | Parkour behaviors (jumping, climbing) learned entirely through RL |
+| 2022 | ETH Zurich | ANYmal C | Robot learns to recover from arbitrary fall configurations using RL |
+| 2022 | Carnegie Mellon | A1 | Agile locomotion across extreme terrain using visual RL policy |
+| 2023 | ETH Zurich / NVIDIA | ANYmal D | Whole-body loco-manipulation with RL on real hardware |
+
+Each of these results advanced a key capability: more challenging terrain, more dynamic behaviors, faster sim-to-real transfer, or tighter integration between locomotion and manipulation.
+
+<Note>
+  Many of the locomotion behaviors available through commercial SDKs — the stable trot, the fall recovery behavior, terrain-adaptive stepping — are built on top of RL-trained base policies, even when the vendor documentation describes them in purely model-based terms. RL is no longer exclusively a research technique: it is the production control method of choice for the most capable quadruped platforms available today. When you call `robot.move(velocity)` through an SDK, there is a good chance a neural network trained in simulation is generating the joint commands that make it happen.
+</Note>

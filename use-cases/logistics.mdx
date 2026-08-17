@@ -1,0 +1,54 @@
+---
+title: "Logistics & Last-Mile Delivery with Quadruped Robots"
+sidebarTitle: "Logistics"
+description: "Explore how quadruped robots navigate mixed indoor-outdoor environments to support last-mile delivery, warehouse operations, and campus logistics."
+---
+
+Logistics is an emerging but fast-growing use case for quadruped robots. Their ability to navigate stairs, uneven pavement, and mixed indoor-outdoor environments makes them uniquely capable for last-mile scenarios where wheeled robots consistently struggle. While quadrupeds are not yet cost-competitive with wheeled alternatives at scale in structured environments, the gap is closing — and for specific use cases involving multi-floor access, irregular terrain, or edge-case navigation, legged platforms are already the pragmatic choice.
+
+## Use Case Scenarios
+
+Quadruped robots are being evaluated or deployed in several distinct logistics contexts, each with different requirements and maturity levels:
+
+- **Campus and hospital delivery** — multi-floor buildings with elevators, corridor navigation, and frequent obstacle traffic represent a practical fit for quadrupeds. Hospitals in particular face a combination of complex floor plans, elevator dependency, and high delivery frequency that makes legged platforms attractive despite higher per-unit costs.
+- **Construction site material transport** — active construction sites are among the most terrain-challenging logistics environments: muddy ground, temporary ramps, open gratings, and constantly changing layouts. Wheeled robots fail regularly in these conditions; quadrupeds navigate them with relative ease.
+- **Warehouse last-50-feet problem** — conventional warehouse automation handles movement between storage racks efficiently, but the final segment — from the pick station or loading dock to a specific location — often involves terrain, obstacles, or access constraints that require a legged platform.
+- **Military forward logistics and resupply** — carrying ammunition, water, batteries, and medical supplies over rough terrain to forward operating positions is a high-value, high-risk task well suited to an autonomous legged platform. Several military programs are actively evaluating quadrupeds for this role.
+
+## Challenges vs. Wheeled Alternatives
+
+Choosing between quadruped and wheeled robots for a logistics application involves genuine trade-offs. Quadrupeds are not the right choice for every logistics task, and honest evaluation of the comparison helps you design the right fleet architecture.
+
+| Factor | Wheeled Robot | Quadruped |
+|---|---|---|
+| Speed (flat surfaces) | Higher | Lower |
+| Stair climbing | No | Yes |
+| Energy efficiency | Better | Worse |
+| Platform cost | Lower | Higher |
+| Payload per $ | Higher | Lower |
+| Terrain adaptability | Limited | High |
+
+The critical insight from this table is that the decision is not binary. A logistics environment that is **95% flat structured corridors** with **5% stair or uneven terrain access** does not need an all-quadruped fleet. The right design is typically a hybrid fleet that routes each task to the most cost-efficient platform capable of completing it.
+
+## Payload Integration
+
+Quadruped logistics capability is substantially enhanced by payload and end-effector integration:
+
+**Cargo payload rails** — most commercial quadrupeds include a dorsal payload rail or mounting system that can support rigid cargo carriers, insulated delivery pods, or custom-designed load frames. Spot's payload system, for example, supports up to 14 kg in addition to the robot's own electronics and batteries.
+
+**Arm integration** — Boston Dynamics Spot Arm and similar add-on manipulators enable pick-and-place tasks at the delivery point: opening doors, pressing elevator buttons, depositing packages into receptacles, and interacting with latches and handles. Arm integration converts a pure transport platform into an end-to-end autonomous delivery agent, albeit at significant additional cost and control complexity.
+
+**Elevator and door API integration** — in building environments, the robot's logistics value depends on reliable elevator and door integration. Modern building management systems increasingly expose APIs for robot access; platforms like Spot have demonstrated repeatable elevator call and ride behavior across multiple commercial deployments.
+
+## Current Limitations
+
+Despite the genuine capability advantages in mixed-terrain logistics, quadruped platforms face real constraints that you should account for in any deployment plan:
+
+- **Energy consumption** — legged locomotion is significantly less energy-efficient than wheeled locomotion on flat surfaces. Current quadrupeds consume substantially more power per kilometer traveled than equivalent wheeled platforms, increasing both operating cost and the frequency of charge cycles required.
+- **Cost per delivery** — at current platform pricing ($30,000–$75,000 for enterprise quadrupeds), the cost per delivery is not yet competitive with wheeled robots or human workers at scale in structured environments. The business case today rests on access to terrain or environments that wheeled alternatives genuinely cannot serve.
+- **Regulation and public acceptance** — sidewalk delivery robots, including legged platforms, face a patchwork of local regulations across cities and countries that are still being developed. Public acceptance of robots navigating shared pedestrian spaces remains mixed in many markets and varies significantly by geography.
+- **Reliability and maintenance** — legged platforms have more mechanical complexity — and more potential failure modes — than wheeled robots. Joint actuator wear, particularly in high-cycle logistics applications, is an active area of engineering focus for all major manufacturers.
+
+<Tip>
+Consider a **hybrid fleet approach** for most real-world logistics deployments: deploy wheeled robots for high-frequency, flat-environment tasks where their speed and energy efficiency win, and deploy quadrupeds specifically for edge cases — stair access, unstructured terrain, multi-floor buildings, or construction environments. This architecture delivers the cost efficiency of wheeled platforms where they excel while retaining the terrain coverage of legged platforms where wheeled robots fail.
+</Tip>

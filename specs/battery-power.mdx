@@ -1,0 +1,99 @@
+---
+title: "Battery & Power Systems in Quadruped Robots"
+sidebarTitle: "Battery & Power"
+description: "Understand runtime, charging methods, battery capacity, and power management strategies for quadruped robot deployments."
+---
+
+Battery and power management are critical constraints for quadruped robots — they define how long a mission can last, how quickly a robot can return to service, and how practical deployment is in the field. Unlike a wheeled robot that can run efficiently for hours on modest batteries, a legged robot continuously fights gravity with every step it takes. That fundamental cost shapes everything from battery chemistry choices to field logistics. Understanding your platform's power profile helps you plan missions realistically, deploy multiple robots in rotation, and avoid the costly hardware failures that come from poor power management.
+
+## Battery Technology
+
+Most modern quadruped robots use **lithium-based battery chemistries**, which offer the best available energy density for mobile applications:
+
+<Tabs>
+  <Tab title="Lithium-Ion (Li-ion)">
+    Lithium-ion cells (typically 18650 or 21700 cylindrical form factor, or prismatic) offer high energy density, good cycle life (500–1000+ full cycles to 80% capacity), and a well-understood safety profile. They are common in mid-to-large platforms where pack volume is not severely constrained.
+
+    **Typical energy density:** 200–270 Wh/kg  
+    **Cycle life:** 500–1000+ cycles  
+    **Temperature sensitivity:** Capacity drops significantly below 0°C; reduced charging rate required below 10°C  
+    **Safety:** Mature BMS (Battery Management System) technology; requires protection against over-discharge, overcharge, and short-circuit
+  </Tab>
+  <Tab title="Lithium Polymer (LiPo)">
+    Lithium polymer packs use a gel electrolyte that allows arbitrary cell geometry — flat, curved, or custom-shaped packs that fit tightly into structural cavities. They typically offer slightly higher specific power (power per unit mass) than Li-ion, making them common in compact high-performance platforms where the pack must conform to a tight chassis.
+
+    **Typical energy density:** 180–260 Wh/kg  
+    **Cycle life:** 300–600 cycles (lower than Li-ion)  
+    **Temperature sensitivity:** Similar to Li-ion; slightly more sensitive to physical damage  
+    **Safety:** More susceptible to puffing and thermal runaway if punctured or over-discharged; requires careful BMS design
+  </Tab>
+</Tabs>
+
+### Hot-Swappable Batteries
+
+For commercial inspection and industrial deployments, **hot-swappable batteries** are a mission-critical feature. A hot-swappable pack can be removed and replaced while the robot remains powered through an internal capacitor bank or secondary cell — the robot never needs to shut down between missions.
+
+Without hot-swap capability, every battery change requires a full power cycle: the robot must be safely shut down, the battery swapped, and the system re-initialized (which can take 30–90 seconds). Multiply this across a full day of inspection shifts and the productivity difference is significant. If you are planning high-frequency deployments — multiple missions per hour, or continuous coverage in a large facility — prioritize platforms with hot-swap support.
+
+## Battery Comparison
+
+| Robot | Capacity | Runtime | Charging Time | Hot-Swap |
+|---|---|---|---|---|
+| Unitree Go2 | 8,000 mAh | ~2 hours | ~1 hour | No |
+| Boston Dynamics Spot | — | ~90 minutes | ~2 hours | Yes |
+| ANYbotics ANYmal D | — | ~2 hours | ~1 hour | Yes |
+| Xiaomi CyberDog 2 | — | ~40 minutes | ~1 hour | No |
+
+<Note>
+  Runtime figures are highly mission-dependent. Manufacturers typically quote runtime for a **moderate trotting gait on flat ground**. In practice, runtime varies widely: stair climbing, aggressive terrain, heavy payloads, and cold temperatures can cut runtime by 30–50%. Always validate runtime under your specific mission profile before planning field deployments.
+</Note>
+
+## Power Consumption Factors
+
+Understanding what draws power helps you extend runtime and plan missions more accurately.
+
+**Locomotion (dominant)** is by far the largest power draw. The motors driving the 12 joints continuously fight gravity, absorb terrain variation, and accelerate limbs at high frequency. Average locomotion power for a 15 kg quadruped trotting on flat ground is typically 80–150 W; a 50 kg industrial platform can exceed 400 W in the same conditions. Stair climbing and aggressive terrain can spike instantaneous power 2–3× above average walking figures.
+
+**Gait type** has a measurable effect within the locomotion budget. Slower, statically stable gaits (crawl, walk) tend to be more energy-efficient than dynamic gaits (trot, bound) because they minimize impact losses. However, dynamic gaits can recover kinetic energy through leg compliance — the efficiency relationship is not simply "faster = more power."
+
+**Sensing** adds 10–30 W depending on the sensor suite. A spinning 3D LiDAR alone can draw 8–12 W; five stereo camera pairs and their image processing pipelines add further load.
+
+**Compute** draws 15–60 W depending on the onboard computer and its utilization. An NVIDIA Jetson Xavier NX at full GPU utilization draws up to 20 W; a full Jetson AGX Orin can draw 60 W.
+
+**Payload** increases locomotion power roughly linearly with added mass — a payload at 10% of robot body weight increases average power draw by roughly 5–15% depending on gait and terrain.
+
+**Ambient temperature** matters because lithium cells deliver less capacity in cold conditions. A pack that delivers 100% capacity at 20°C may deliver only 75–80% at 0°C and 50–60% at -10°C. Cold also increases internal resistance, reducing peak power delivery and potentially triggering BMS protection cutoffs.
+
+## Power Management Strategies
+
+You can extend mission duration and protect battery health by applying the following strategies in your autonomy stack:
+
+**Duty-cycle sensors during static inspection.** If the robot is standing still performing a visual or thermal inspection, you can reduce or suspend active scanning from sensors not needed for that moment (e.g., pause the LiDAR scan while using only the forward camera). This removes 10–20 W from the load during dwell time.
+
+**Throttle compute during idle and transit.** When the robot is in a known safe corridor following a pre-mapped route, you can reduce the frequency of perception updates and lower the GPU clock state. Reserve full compute utilization for environments that require high-fidelity perception.
+
+**Use low-power gaits on flat terrain.** If your autonomy stack can classify terrain type, switch to a slow, efficient walking gait on flat surfaces and reserve dynamic gaits for rough terrain or time-critical phases of the mission.
+
+**Regenerative braking.** Unlike wheeled robots, legged robots have limited opportunity for regenerative energy recovery — the intermittent, high-force nature of leg contact makes it difficult to harvest energy through back-driving the motors efficiently. Some SEA-based platforms recover a small amount of energy during the leg-lowering phase, but this is typically a minor contribution (a few percent) rather than a significant runtime extender.
+
+**Sleep modes during charging and standby.** When the robot is docked or waiting, all non-essential subsystems (sensors, compute, communication) should be placed in low-power states. This both conserves battery and reduces thermal load during fast charging.
+
+<Warning>
+  Never allow a quadruped to continue operating at critically low battery levels. When cell voltage drops near the BMS cutoff threshold, the system may execute an emergency shutdown without warning. On a robot that is standing, mid-step, or traversing elevated terrain, a sudden power loss can cause an uncontrolled fall — resulting in damage to joints, actuators, sensors, and any payload. Always configure your mission planner to initiate a **controlled return-to-base** sequence when battery reaches 15–20% and to **sit and halt** if the robot reaches 10%. Treat the low-battery alert as a hard operational constraint, not a suggestion.
+</Warning>
+
+## Field Deployment Considerations
+
+Planning power logistics is as important as planning the mission itself. Factor the following into your deployment strategy:
+
+**Battery rotation pools.** For continuous-coverage deployments, maintain a pool of charged batteries so a freshly charged pack is always ready when a robot docks. As a rule of thumb, a 2:1 battery-to-robot ratio keeps a single robot running continuously when charging time equals runtime; a 3:1 ratio provides comfortable buffer.
+
+**Carrying spare batteries.** For missions far from a charging station, operators can carry spare packs in a transport case. Verify that your transportation authority's regulations permit transporting lithium batteries — many airlines restrict pack size and require specific packaging. Lithium battery fires during transport, while rare, are serious.
+
+**Charging station integration.** Some platforms (notably Spot and ANYmal D) support **autonomous docking** — the robot navigates to a charging dock and connects without human intervention. This enables fully unattended overnight recharging and makes scheduled inspection loops practical. If your facility design allows it, installing multiple docking stations along inspection routes dramatically reduces downtime.
+
+**Environmental conditioning.** If your deployment site experiences cold temperatures, pre-warm batteries before the mission (store them at room temperature, charge them indoors). If the site is hot (above 40°C ambient), avoid leaving batteries on charge unattended for extended periods and verify the platform's BMS high-temperature cutoff spec.
+
+<Tip>
+  Log per-mission power consumption from your robot's telemetry stream from day one of deployment. Even simple metrics — average watts consumed, total watt-hours per kilometer traveled — will let you detect battery degradation over time (lower capacity = shorter runtime for the same mission) and plan battery replacement before unexpected failures occur in the field.
+</Tip>

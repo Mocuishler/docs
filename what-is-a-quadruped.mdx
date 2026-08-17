@@ -1,0 +1,79 @@
+---
+title: "What Is a Quadruped Robot? Definition and Key Concepts"
+sidebarTitle: "What Is a Quadruped"
+description: "A quadruped robot is a four-legged machine that mimics animal locomotion. Understand the core concepts, anatomy, and why four legs matter."
+---
+
+A quadruped robot is a four-legged machine that mimics the locomotion of animals such as dogs, cheetahs, and horses. Commonly called robotic dogs, these machines are engineered to traverse complex, unstructured terrain that wheeled and tracked robots struggle to navigate — stairs, rubble, loose gravel, steep slopes, and uneven outdoor ground. Quadruped robots draw on decades of biomechanics research, but it is advances in actuator design, onboard computing, and machine learning — particularly reinforcement learning for gait control — that have transformed them from slow, hydraulically-powered research prototypes into agile, commercially deployed machines over the past ten years.
+
+## Why Four Legs?
+
+The choice of four legs is not arbitrary. It sits at a specific engineering sweet spot between stability, agility, and mechanical complexity.
+
+A wheeled robot is fast and energy-efficient on flat, predictable surfaces, but it fails quickly when the ground becomes irregular. It cannot step over an obstacle taller than its wheel radius, and it has no ability to negotiate stairs. A bipedal robot can handle stairs and complex terrain, but two-legged balance is mechanically demanding — maintaining stability requires constant, high-frequency corrections, which burns energy and increases the risk of falls.
+
+Four legs give you a different trade-off. With four contact points, a quadruped can form a stable support triangle with three legs while the fourth swings forward, which means it can stand still and walk without the continuous active balancing that bipeds require. It can step over obstacles, climb stairs, and cross terrain that would stop a wheeled robot — while remaining mechanically simpler and more energy-efficient than a biped at walking speeds.
+
+Key advantages of four-legged locomotion include:
+
+- **Terrain adaptability** — quadrupeds negotiate stairs, rubble, slopes, and outdoor terrain naturally
+- **Static stability** — a quadruped standing still with three legs on the ground is inherently stable
+- **Obstacle clearance** — each leg independently steps over or around objects in its path
+- **Gait flexibility** — four legs support a wide range of gaits from slow walks to fast gallops
+- **Redundancy** — the robot can limp on three legs if one is damaged or compromised
+
+Compared to wheeled robots, quadrupeds sacrifice some flat-ground efficiency in exchange for far broader terrain capability. Compared to bipeds, they gain stability and mechanical robustness at the cost of some agility and dexterity.
+
+## Anatomy of a Quadruped
+
+Every quadruped robot is built from four main subsystems that work together to produce coordinated, stable movement.
+
+**1. Structural Frame and Body**
+
+The frame is the chassis that holds everything together. It houses the compute hardware, battery, and controller boards, and it provides the rigid mounting points for all four legs. Frame design involves trade-offs between stiffness, weight, and protection — most commercial platforms use machined aluminum or carbon-fiber-reinforced polymer for the body shell and leg links. The frame geometry determines the robot's center of mass, which has a direct effect on stability and gait efficiency.
+
+**2. Actuation and Joints**
+
+Each leg on a typical quadruped has three powered joints: a hip abduction/adduction joint, a hip flexion/extension joint, and a knee flexion/extension joint. These joints are driven by electric motors — either through series elastic actuators (SEAs), which add a spring element between the motor and the joint to absorb impacts and enable force control, or through quasi-direct-drive actuators, which use low-ratio gearboxes to maximize transparency and responsiveness. The actuator design is one of the most consequential engineering choices in a quadruped platform, as it governs how the robot handles impacts, controls contact forces, and recovers from disturbances.
+
+**3. Sensing and Perception**
+
+Quadrupeds use a combination of proprioceptive sensors — which measure the robot's own joint positions, velocities, and forces — and exteroceptive sensors, which perceive the external environment. Typical sensor suites include:
+
+- **IMU (Inertial Measurement Unit)** — measures body orientation, angular velocity, and linear acceleration
+- **Joint encoders** — track the position and velocity of every actuated joint
+- **RGB-D cameras** — provide color images with depth information for visual navigation
+- **LiDAR** — builds 3D point clouds of the surrounding environment for mapping and obstacle avoidance
+- **Stereo cameras** — estimate depth from paired image feeds
+
+**4. Compute and AI Brain**
+
+The onboard computer runs the entire control stack — from low-level motor controllers operating at kilohertz rates to high-level autonomy and navigation running at slower update cycles. Modern quadrupeds use a hierarchical compute architecture: a real-time controller handles joint-level control and stability, while a more powerful application processor runs perception, planning, and AI inference. Platforms like the Unitree Go2 use NVIDIA Jetson-class hardware for onboard AI, while Boston Dynamics Spot uses a custom compute stack.
+
+<Info>
+  Most commercial quadruped robots have **12 degrees of freedom (DOF)** — three per leg. Each leg has three independently actuated joints: hip abduction/adduction, hip flexion/extension, and knee flexion/extension. Some research platforms add a fourth joint per leg (an ankle) to reach 16 DOF, which improves foot placement flexibility but significantly increases mechanical complexity and control difficulty.
+</Info>
+
+## Gait Types
+
+A gait is a pattern of leg movements that produces forward motion. Quadrupeds use different gaits at different speeds, just as animals do — a dog walks, trots, and gallops depending on how fast it is moving. Each gait has a different footfall sequence, duty cycle (the fraction of time each foot spends on the ground), and energy profile.
+
+**Walk** — All four legs alternate in a regular sequence with at least three feet on the ground at all times. The slowest and most stable gait, used for careful navigation over complex terrain. Duty cycle is high (each foot is on the ground for more than half the stride).
+
+**Trot** — Diagonal pairs of legs move together (front-left with rear-right, and front-right with rear-left). The most common gait for quadruped robots because it is fast, energy-efficient, and naturally stable. Most commercial platforms default to a trot for open-ground traversal.
+
+**Bound** — The front pair of legs moves together, followed by the rear pair. Faster than a trot, but requires more dynamic balance and is less common in deployed robots. Seen in some agile research platforms.
+
+**Gallop** — The fastest gait, where the robot goes fully airborne briefly during each stride. Energy-intensive and mechanically demanding. Unitree's platforms have demonstrated gallop-like gaits at speeds above 3 m/s, but most commercial deployments run at trot speeds.
+
+## Key Performance Metrics
+
+When you evaluate or compare quadruped robots, these are the metrics that matter most. The table below gives you typical ranges across current commercial platforms and explains what each metric means in practice.
+
+| Metric | Typical Range | What It Means |
+|---|---|---|
+| **Speed** | 0.5 – 3.5 m/s | Maximum sustained forward velocity on flat ground. Higher speeds require more dynamic gait control and place greater demands on actuators and compute. |
+| **Payload** | 3 – 14 kg | Additional mass the robot can carry without degrading its nominal performance. Payload directly affects use cases — inspection payloads, manipulation arms, and sensor packs all count toward this budget. |
+| **Battery Life** | 1 – 4 hours | Operational duration on a single charge under nominal load. Highly dependent on terrain, gait, and payload — aggressive gaits or heavy payloads can cut battery life significantly. |
+| **IP Rating** | IP52 – IP67 | Ingress protection rating indicating resistance to dust and water. IP67 means the robot can be submerged to 1 m for 30 minutes — important for outdoor industrial deployments. |
+| **DOF** | 12 – 16 | Total number of independently actuated joints. More DOF generally means greater dexterity and terrain adaptability, but also greater mechanical complexity, weight, and control difficulty. |

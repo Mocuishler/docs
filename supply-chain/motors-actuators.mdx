@@ -1,0 +1,68 @@
+---
+title: "Motors & Actuators: Key Suppliers for Quadruped Robots"
+sidebarTitle: "Motors & Actuators"
+description: "Explore the motor and actuator suppliers powering Unitree, Boston Dynamics, and other quadruped robot makers — including specs, locations, and market roles."
+---
+
+Motors and actuators are the muscle of a quadruped robot. The quality, torque density, and efficiency of these components directly determines how agile, powerful, and energy-efficient a robot can be. Choosing the wrong motor — or losing access to a preferred supplier — cascades immediately into reduced performance, higher power draw, and compromised gait dynamics. Understanding who makes these parts, where they are made, and which robot platforms depend on them is foundational supply chain knowledge.
+
+## Motor Types Used in Quadrupeds
+
+Not all motors are created equal for legged robotics. Each joint type places different demands on the drive system, and motor architecture choices have downstream consequences for the entire mechanical and control design.
+
+### BLDC Frameless Motors (Most Common)
+
+Brushless DC frameless motors are the dominant choice for quadruped joints. They offer the highest power-to-weight ratio of any motor type at this scale, eliminate brushes for longer service life, and — when paired with a low-ratio reducer in a quasi-direct drive (QDD) configuration — provide excellent backdrivability. Backdrivability is critical for safe interaction with terrain and humans: the robot can absorb unexpected forces without rigid resistance. Unitree's platforms rely heavily on this architecture.
+
+### Servo Motors with Integrated Gear
+
+Integrated servo motors combine the motor and gearbox into a single sealed unit. They are simpler to install and mechanically robust, but the high gear ratio required to achieve useful torque significantly reduces backdrivability. This makes them better suited to slower, position-controlled joints than to high-speed, force-controlled legs.
+
+### Linear Actuators
+
+Some quadruped designs use linear actuators for specific joints — particularly where a direct push-pull motion is more mechanically efficient than rotary-to-linear conversion. They are less common in high-performance legs but appear in specialized configurations and in some hip or body-stabilization mechanisms.
+
+---
+
+## Key Motor Suppliers
+
+The following companies supply motors to one or more of the leading quadruped and humanoid robot platforms. Stock tickers are listed where the company is publicly traded.
+
+| Company | Chinese Name | City | Stock | Customers | Notes |
+|---|---|---|---|---|---|
+| CubeMars | 三合智能 | Nanchang | Private | Unitree | Quasi-direct drive specialist; deeply integrated into Unitree's joint architecture |
+| MOONS' Industries | 鸣志电器 | Shanghai | 603728.SH | Tesla, Figure AI, Unitree | Precision stepper and servo motors; broad robot platform coverage |
+| Hechuan Technology | 禾川科技 | Quzhou | 688320.SH | Tesla, Unitree | High-performance servo motors; listed on Shanghai STAR Market |
+| Wolong Electric | 卧龙电驱 | Shaoxing | 600580.SH | Tesla, AGI Bot, Unitree | One of China's largest motor manufacturers; diversified across robot platforms |
+| Inovance Technology | 汇川技术 | Shenzhen | 300124.SZ | Tesla | Servo drive systems and motion control; strong industrial automation base |
+| Bafang Electric | 八方股份 | Suzhou | 603489.SH | Tesla | High-torque hub motors; background in e-bikes gives strong volume manufacturing capability |
+
+<Info>
+  **Quasi-Direct Drive (QDD)** is a motor architecture that uses a very low gear ratio — typically between 1:1 and 10:1 — combined with a high-torque motor. This keeps the joint backdrivable and allows precise torque control, which is essential for terrain adaptation and safe human interaction. Unitree's robots are built around QDD joints, making CubeMars a strategically important supplier in their supply chain.
+</Info>
+
+---
+
+## Key Actuator Suppliers
+
+Actuators — which integrate motor, drive electronics, and sometimes a gearbox into a complete motion unit — are supplied by a distinct set of manufacturers. Several of these companies also serve the broader automotive and industrial automation markets, giving them scale advantages in manufacturing.
+
+| Company | Chinese Name | City | Stock | Customers | Category |
+|---|---|---|---|---|---|
+| Tuopu Group | 拓普集团 | Ningbo | 601689.SH | Tesla | Actuators; major Tesla supplier with strong capacity for scaled production |
+| Fulin Precision | 富临精工 | Mianyang | 300432.SZ | AGI Bot | Precision actuator components; automotive-grade manufacturing processes |
+| Sanhua Intelligent Controls | 三花智控 | Shaoxing | 002050.SZ | Tesla, AGI Bot | Thermal and motion actuators; serves both robot and EV markets |
+| Shanghai Longcheer Tech | 龙旗科技 | Shanghai | 603341.SH | AGI Bot | Actuators and intelligent hardware; broad electronics manufacturing background |
+| Yinlun Machinery | 银轮股份 | Tiantaishan | 002126 CH | Figure AI | Thermal management and actuator systems; expanding into humanoid robot supply |
+
+---
+
+## Reading the Supplier Landscape
+
+When you look across both tables, a few structural patterns emerge that are worth tracking.
+
+**Wolong Electric and MOONS' Industries** supply the broadest range of robot customers, making them bellwether companies for the sector. Watch their earnings reports and capacity announcements for leading indicators of demand across platforms.
+
+**CubeMars** is a private company with a narrow but deep relationship with Unitree. Because it is not publicly listed, direct financial visibility is limited — but any disruption to CubeMars production would have an outsized effect on Unitree's output.
+
+**Inovance and Bafang** bring industrial and consumer-electronics scale to the robot supply chain. Their existing volume manufacturing infrastructure could allow rapid ramp-up as robot production scales, but their primary revenue base outside robotics means robot-specific capacity commitments may be secondary.

@@ -1,0 +1,105 @@
+{
+  "projectType": "general",
+  "projectName": "Humanity's Last Machine — Quadruped Robot",
+  "projectDescription": "A comprehensive reference platform for quadruped (four-legged) robots, covering specifications, hardware architecture, AI capabilities, and the global supply chain powering next-generation robotic dogs.",
+  "theme": "willow",
+  "primaryColor": "#1a1a1a",
+  "lightColor": null,
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": [
+              "introduction",
+              "what-is-a-quadruped",
+              "robot-landscape"
+            ]
+          },
+          {
+            "group": "Robot Profiles",
+            "pages": [
+              "robots/unitree-go2",
+              "robots/boston-dynamics-spot",
+              "robots/anybotics-anymal",
+              "robots/xiaomi-cyberdog"
+            ]
+          },
+          {
+            "group": "Specifications",
+            "pages": [
+              "specs/mechanical",
+              "specs/actuation",
+              "specs/sensors-compute",
+              "specs/battery-power"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Technology",
+        "groups": [
+          {
+            "group": "Hardware",
+            "pages": [
+              "hardware/locomotion",
+              "hardware/end-effectors",
+              "hardware/materials"
+            ]
+          },
+          {
+            "group": "AI & Software",
+            "pages": [
+              "ai/overview",
+              "ai/motion-control",
+              "ai/perception",
+              "ai/reinforcement-learning"
+            ]
+          },
+          {
+            "group": "Supply Chain",
+            "pages": [
+              "supply-chain/overview",
+              "supply-chain/motors-actuators",
+              "supply-chain/sensors",
+              "supply-chain/reducers"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Industry",
+        "groups": [
+          {
+            "group": "Market & Geopolitics",
+            "pages": [
+              "industry/market-overview",
+              "industry/geopolitics",
+              "industry/key-players"
+            ]
+          },
+          {
+            "group": "Use Cases",
+            "pages": [
+              "use-cases/inspection",
+              "use-cases/search-rescue",
+              "use-cases/logistics"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Detailed quadruped robot specs and comparisons (mass, height, speed, DOF)",
+    "Hardware deep-dives: actuators, motors, reducers, end-effectors",
+    "AI & motion control: reinforcement learning, whole-body control, perception",
+    "Comprehensive supply chain database mapping component suppliers to robot makers",
+    "Geopolitical and market analysis of the robotics industry",
+    "Real-world use cases: inspection, search & rescue, logistics"
+  ],
+  "publicApiSurface": []
+}

@@ -1,0 +1,196 @@
+---
+title: "ANYbotics ANYmal: Industrial Inspection Quadruped Guide"
+sidebarTitle: "ANYmal"
+description: "ANYmal by ANYbotics is a fully autonomous industrial inspection robot designed for hazardous, confined, and difficult-to-access environments."
+---
+
+ANYmal is ANYbotics' flagship quadruped inspection robot, built from the ground up for fully autonomous operation in the world's most demanding industrial environments. Where other robots require human supervision or periodic intervention, ANYmal is designed to run complete inspection missions — reading gauges, detecting gas leaks, capturing thermal images, and filing structured reports — entirely on its own. Its ATEX/IECEx hazardous-area certification and IP67 ingress protection make it one of the very few legged robots approved for deployment in active oil and gas facilities, chemical plants, and mines.
+
+## Quick Specs
+
+| Specification | Value |
+|---|---|
+| Mass | ~50 kg (ANYmal D) |
+| Standing Height | ~75 cm |
+| Top Speed | 1.0 m/s |
+| Payload Capacity | 10 kg |
+| Degrees of Freedom | 12 (SEA-based) |
+| Battery Runtime | Up to 2 hours |
+| Battery Type | Hot-swappable |
+| IP Rating | IP67 |
+| Hazardous Area | ATEX Zone 1/21 · IECEx certified |
+| Price | Enterprise (typically >$100,000) |
+
+## Variants
+
+ANYbotics offers two main generations of ANYmal, with the D series representing the current production platform.
+
+| Variant | Key Characteristics |
+|---|---|
+| **ANYmal C** | Research and earlier commercial generation; widely used in academia |
+| **ANYmal D** | Current production platform; higher payload, enhanced sensor suite, full ATEX certification |
+
+<Info>
+  ANYmal C is still widely deployed at universities worldwide and is the variant most commonly referenced in academic legged-robot research papers. ANYmal D is the recommended platform for new industrial deployments.
+</Info>
+
+## Hardware
+
+<Tabs>
+  <Tab title="Body & Structure">
+    ANYmal D's enclosure is a fully sealed, IP67-rated housing constructed from machined aluminium alloy and reinforced polymer panels. The design prioritises resistance to dust, liquid ingress, and mechanical shock — essential for deployment in environments where pressure washing, steam, chemical splashes, or submersion risks are present.
+
+    | Parameter | Detail |
+    |---|---|
+    | Standing Height | ~75 cm |
+    | Mass | ~50 kg |
+    | IP Rating | IP67 (dust-tight, immersed to 1 m) |
+    | Operating Temperature | -20 °C to 50 °C |
+    | Primary Materials | Machined aluminium alloy, sealed polymer |
+    | Hazardous Area Cert. | ATEX Zone 1/21, IECEx |
+    | Stair Climbing | Yes |
+    | Obstacle Step Height | ~25 cm |
+
+    The ATEX Zone 1 certification is a significant differentiator: it means ANYmal D has been independently verified as safe to operate in areas where explosive atmospheres may be present continuously or intermittently — a requirement in most onshore and offshore oil and gas facilities.
+  </Tab>
+  <Tab title="Legs & Joints">
+    ANYmal's 12 degrees of freedom follow the standard 3-DOF-per-leg architecture, but the defining characteristic of the mechanical design is the use of **Series Elastic Actuators (SEAs)** throughout.
+
+    | Joint | DOF per Leg | Actuator Type |
+    |---|---|---|
+    | Hip Ab/Ad | 1 | SEA |
+    | Hip Flex/Ext | 1 | SEA |
+    | Knee Flex/Ext | 1 | SEA |
+
+    The SEA design inserts a physical spring element between the motor and the output link. This delivers accurate joint-torque measurement (by reading spring deflection), passive compliance for safe human interaction and impact absorption, and inherent shock protection for the drivetrain.
+  </Tab>
+</Tabs>
+
+## Actuation
+
+ANYmal is built around **Series Elastic Actuators (SEAs)** — a technology co-developed by ANYbotics and ETH Zürich that has become foundational to the field of legged robotics. SEAs differ fundamentally from both stiff electric drives and hydraulic systems.
+
+| Parameter | Value |
+|---|---|
+| Actuator Type | Series Elastic Actuator (SEA) |
+| Torque Sensing | Yes — via spring deflection measurement |
+| Compliance | Passive (physical spring) + active impedance |
+| Force Control | Accurate joint-level force control |
+| Shock Tolerance | High — spring absorbs impact energy |
+| Backdrivability | High (by design) |
+
+<Tip>
+  SEAs make ANYmal particularly well-suited for environments where the robot must interact with or operate near humans, because the passive compliance limits the peak force the robot can exert even if the controller fails — a safety property that stiff electric drives cannot provide without additional hardware.
+</Tip>
+
+## Sensors & Compute
+
+<Tabs>
+  <Tab title="Sensors">
+    ANYmal D carries a comprehensive multi-modal sensor suite that enables it to perform the full range of inspection tasks required in industrial facilities without human operators.
+
+    | Sensor | Model / Type | Purpose |
+    |---|---|---|
+    | Depth Cameras | Intel RealSense series | 3D environment mapping, obstacle avoidance |
+    | 3D LiDAR | Velodyne (or equivalent) | Long-range SLAM, precise localisation |
+    | Thermal Camera | FLIR thermal imager | Equipment hot-spot detection |
+    | Acoustic Sensor | Ultrasonic / acoustic | Leak detection, valve state assessment |
+    | Visual Camera | High-resolution RGB | Gauge reading, label inspection |
+    | IMU | High-rate 6-axis | State estimation, vibration measurement |
+    | Gas Detector | Optional payload | Atmospheric monitoring (H₂S, CH₄, O₂) |
+
+    The combination of visual, thermal, acoustic, and gas-detection sensing means a single ANYmal mission can simultaneously gather the data that would otherwise require four separate inspection rounds by human technicians carrying different instruments.
+  </Tab>
+  <Tab title="Compute">
+    | Component | Detail |
+    |---|---|
+    | Onboard Computer | Industrial-grade sealed compute module |
+    | Processing | Multi-core CPU + GPU for real-time perception |
+    | Software Framework | ANYbotics proprietary autonomy stack |
+    | Connectivity | WiFi (industrial AP), optional 4G/5G |
+    | Data Interface | Secure encrypted data uplink |
+    | Mission Interface | ANYbotics Workforce web platform |
+
+    ANYmal's compute system runs the full autonomy stack locally, requiring no cloud connection during a mission. Data is synchronised to the ANYbotics Workforce platform after mission completion or over a live connection when available.
+  </Tab>
+</Tabs>
+
+## Software & AI
+
+<Tabs>
+  <Tab title="Autonomy Platform">
+    ANYbotics provides the **ANYbotics Workforce** platform — an enterprise web application for defining, scheduling, and reviewing ANYmal inspection missions.
+
+    | Feature | Description |
+    |---|---|
+    | Mission Planning | Define inspection routes and action points in a web UI |
+    | Autonomous Execution | ANYmal executes missions without an operator |
+    | SLAM Localisation | Onboard SLAM for GPS-denied environments |
+    | Gauge Reading | AI-powered automatic meter and gauge reading |
+    | Anomaly Detection | Thermal and visual anomaly flagging |
+    | Report Generation | Structured inspection reports with timestamped data |
+    | Fleet Management | Coordinate multiple ANYmal units across a facility |
+    | Live Streaming | Real-time video and sensor data over WiFi or 4G |
+
+    You define an inspection route by walking ANYmal through the facility once to build a map, then annotate action points (e.g., "read pressure gauge P-101 here", "take a thermal image of motor M-05 here"). From that point, ANYmal can execute the route autonomously on a schedule.
+  </Tab>
+  <Tab title="Research SDK">
+    ANYbotics maintains an **ANYmal Research SDK** for academic institutions with active licence agreements. The SDK gives researchers access to lower-level robot interfaces than the commercial Workforce platform.
+
+    | Feature | Detail |
+    |---|---|
+    | SDK Availability | Academic licence only |
+    | ROS Support | ROS 1 (primary); community ROS 2 efforts exist |
+    | Low-Level Access | Joint state, torque commands, sensor streams |
+    | Simulation | ANYmal modelled in RaiSim, Isaac Gym, Gazebo |
+    | Open Datasets | ETH Zürich ANYmal datasets publicly available |
+
+    ANYmal has generated a significant body of published research — including landmark papers on reinforcement learning for locomotion from ETH Zürich's Robotic Systems Lab — and the hardware is widely regarded as the gold standard for legged-robot research reproducibility.
+  </Tab>
+</Tabs>
+
+## Battery & Power
+
+| Parameter | Value |
+|---|---|
+| Battery Type | Lithium-ion, custom sealed pack |
+| Runtime | Up to 2 hours (mission-dependent) |
+| Hot-Swap | Yes — field-swap without tools |
+| Charging Time | ~1 hour to full charge |
+| Docking Station | Autonomous docking and charging available |
+| Payload Power | Supplied to payload rail during operation |
+
+<Note>
+  ANYbotics offers an **autonomous charging dock** as part of the full ANYmal D system. The robot navigates to the dock at the end of a mission or when the battery is low, docks itself, and begins charging — enabling continuous around-the-clock inspection cycles with no human intervention.
+</Note>
+
+## Industries & Certifications
+
+ANYmal D holds certifications that are prerequisites for deployment in regulated industrial sectors.
+
+| Certification / Standard | Scope |
+|---|---|
+| **ATEX Zone 1/21** | Approved for explosive gas (Zone 1) and dust (Zone 21) atmospheres |
+| **IECEx** | International equivalent of ATEX for global deployments |
+| **IP67** | Dust-tight and submersion-resistant to 1 m |
+
+## Use Cases
+
+<CardGroup cols={2}>
+  <Card title="Oil & Gas Inspection" icon="oil-well">
+    ANYmal autonomously patrols offshore platforms and onshore refineries, reading pressure and temperature gauges, detecting gas leaks, and identifying hot spots on equipment — all while operating inside ATEX Zone 1 areas inaccessible to most robots.
+  </Card>
+  <Card title="Chemical Plant Monitoring" icon="flask">
+    In chemical facilities, ANYmal performs continuous perimeter and asset inspections, detecting abnormal sounds from pumps, reading flow meters, and flagging thermal anomalies — reducing human exposure to hazardous atmospheres.
+  </Card>
+  <Card title="Power Generation" icon="bolt">
+    Power stations deploy ANYmal to inspect turbines, switchgear rooms, and cable trays on regular automated schedules, generating audit-ready inspection records with timestamped sensor data and anomaly alerts.
+  </Card>
+  <Card title="Mining & Tunnelling" icon="mountain">
+    ANYmal navigates confined underground environments — including areas with low clearance, poor lighting, and uneven ground — to monitor structural integrity, air quality, and equipment condition in active mining operations.
+  </Card>
+</CardGroup>
+
+<Note>
+  ANYmal is an **enterprise product** with pricing typically exceeding **$100,000 USD** for the full system including software platform and support. ANYbotics sells directly to industrial operators and EPC contractors. Visit [ANYbotics](https://www.anybotics.com) to request a demo or speak with a sales engineer about your facility's requirements.
+</Note>

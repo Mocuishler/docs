@@ -1,0 +1,78 @@
+---
+title: "Motion Control Systems in Quadruped Robots Explained"
+sidebarTitle: "Motion Control"
+description: "Learn how quadruped robots maintain balance and generate fluid movement using whole-body controllers, state estimators, and model predictive control."
+---
+
+Keeping four legs coordinated in real time — across terrain, under disturbance, at varying speeds — requires sophisticated control software running at kilohertz rates. The motion control stack is not a single algorithm but a hierarchy of interacting components, each operating at a different timescale and responsible for a different aspect of the robot's behavior. Understanding how these layers fit together helps you reason about why the robot moves the way it does, what happens when you push it beyond its operating envelope, and how to tune behavior parameters for your specific deployment.
+
+## State Estimation
+
+Before the robot can control its motion, it must know where it is and how it is moving. State estimation is the process of fusing noisy, incomplete sensor data into a coherent real-time estimate of the robot's body pose and velocity.
+
+The primary sensors involved are:
+
+- **Inertial Measurement Unit (IMU)**: provides high-rate (typically 400–1000 Hz) measurements of linear acceleration and angular velocity. IMU data is excellent for short-term velocity estimation but drifts over time due to integration error.
+- **Joint encoders**: measure the angular position of each joint with high precision. Combined with the robot's kinematic model, encoder data lets the estimator compute foot positions and velocities relative to the body.
+- **Vision (optional)**: cameras or LiDAR can provide absolute position estimates by matching the current sensor view against a map. Vision-based corrections prevent the IMU drift from accumulating over long missions.
+
+Two algorithmic frameworks dominate quadruped state estimation:
+
+- **Extended Kalman Filter (EKF)**: the classic approach — a recursive Bayesian estimator that maintains a Gaussian belief over the robot state and updates it with each new sensor measurement. The EKF is computationally efficient and well-understood, making it the standard choice for onboard real-time estimation.
+- **Factor graphs**: a more flexible framework that represents the estimation problem as a graph of sensor measurements and state variables. Factor graph solvers (iSAM2, GTSAM) handle non-Gaussian noise and complex sensor fusion more robustly than the EKF, and are increasingly used in research-grade quadruped platforms and high-accuracy mapping pipelines.
+
+## Whole-Body Control (WBC)
+
+Whole-body control is the layer responsible for translating desired tasks — maintain a certain body height, move the right front foot to a specific position, keep the arm at a target pose — into joint torques that the motors can execute.
+
+The core challenge is that a quadruped with an arm has many more degrees of freedom than it has independent tasks at any moment. WBC exploits this redundancy by formulating all tasks as a **quadratic program (QP)**: a constrained optimization problem that minimizes a weighted sum of task errors subject to physics constraints (contact forces, joint torque limits, friction cone constraints at each foot).
+
+The QP solver runs at 500–1000 Hz and produces a full vector of joint torques — one per motor — that simultaneously:
+
+- Maintains the desired body pose
+- Executes leg swing trajectories
+- Controls the manipulation arm (if fitted)
+- Respects contact force limits at each stance foot
+- Stays within joint velocity and torque limits
+
+Because WBC solves for the entire robot simultaneously, it naturally handles the coupling between arm motion and body balance — something sequential or per-limb controllers cannot achieve without explicit compensation terms.
+
+## Model Predictive Control (MPC)
+
+Whole-body control reacts to the current state; MPC plans ahead. The motion planner uses a model predictive controller to optimize the robot's body trajectory and footstep sequence over a short future horizon (typically 0.5–2 seconds at 50–200 Hz).
+
+MPC formulates the locomotion problem as a constrained optimization over a simplified dynamic model of the robot — typically a single rigid body with point contact forces at each foot. At each timestep, it solves for:
+
+- **Contact schedule**: which feet are in the air vs. on the ground, and when transitions happen
+- **Ground reaction forces**: the forces each stance foot should apply to support the body
+- **Body trajectory**: the desired position and orientation of the trunk over the horizon
+
+The key insight of MPC is that by planning over a horizon rather than reacting instantaneously, the controller can take proactive steps — shifting body weight before lifting a foot, adjusting stride timing to maintain stability through a disturbance — that pure reactive controllers cannot. This is what enables stable trotting and galloping: the controller knows a foot will leave the ground 200 ms from now and starts compensating immediately.
+
+## Low-Level Joint Control
+
+At the bottom of the control hierarchy, each joint has its own low-level controller that translates torque commands from WBC into actual motor currents.
+
+<Accordion title="PD Control">
+  Proportional-derivative (PD) control commands a joint to track a desired position with a stiffness (P gain) and damping (D gain). It is simple, stable, and predictable — the standard mode during normal locomotion when you want the joint to behave like a spring-damper system with defined stiffness. Most SDK-level stiffness parameters ultimately tune the P and D gains of this controller.
+</Accordion>
+
+<Accordion title="Torque Control">
+  In pure torque control mode, the controller commands a specific torque regardless of position. This is used during contact-rich tasks where you want the joint to be compliant — backing into a wall, probing a surface with the arm, or absorbing an unexpected impact. Torque-controlled joints feel soft and compliant rather than stiff and position-locked.
+</Accordion>
+
+<Accordion title="Impedance Control">
+  Impedance control generalizes PD and torque control by allowing you to specify a target impedance — a virtual spring, damper, and mass attached to the joint. The controller renders this impedance in response to external forces. This is the preferred mode for manipulation tasks where you need the arm to be stiff in some directions and compliant in others, such as following a surface while pushing against it with a defined force.
+</Accordion>
+
+All three modes run at **1 kHz** — the same rate as the WBC. This update rate is fast enough to respond to contact events, motor cogging disturbances, and terrain impacts before they propagate into visible balance errors.
+
+<Info>
+  Several open-source frameworks have become the standard research infrastructure for quadruped motion control:
+
+  - **Legged Gym** (ETH Zurich): a GPU-accelerated training and deployment framework built on Isaac Gym, widely used for training RL locomotion policies
+  - **OCS2**: a real-time optimal control library supporting MPC and WBC for legged robots, used as the control backbone in ANYmal research
+  - **Isaac Gym / Isaac Lab**: NVIDIA's physics simulation environment, enabling tens of thousands of parallel robot instances for RL training
+
+  If you are extending the robot's capabilities beyond the provided SDK, these frameworks provide validated starting points rather than requiring you to build control infrastructure from scratch.
+</Info>

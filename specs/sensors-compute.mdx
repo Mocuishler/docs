@@ -1,0 +1,107 @@
+---
+title: "Sensors & Compute: Perception Systems in Quadruped Robots"
+sidebarTitle: "Sensors & Compute"
+description: "Survey the cameras, LiDAR, IMUs, and onboard computers that give quadruped robots situational awareness and autonomous decision-making capabilities."
+---
+
+Modern quadruped robots are perception-rich machines — they carry arrays of cameras, LiDAR units, inertial sensors, and powerful onboard computers to navigate the world autonomously. Where early legged robots relied almost entirely on proprioception (sensing their own joint positions and forces), contemporary platforms build rich models of the environment around them in real time. The quality and configuration of a robot's sensor suite determines what it can perceive, how far ahead it can plan, and what kinds of tasks it can perform without human intervention.
+
+## Sensor Types
+
+### Cameras
+
+Cameras are the most versatile and cost-effective perception sensors available to quadruped platforms. You will encounter several variants:
+
+- **RGB cameras** capture color images for visual inspection, object recognition, and human-facing video feeds. Resolution typically ranges from 720p to 4K; frame rates from 15 to 60 fps depending on bandwidth and processing budget.
+- **Stereo cameras** pair two RGB sensors at a known baseline distance apart. By comparing the disparity between the two images, the robot computes a dense depth map in real time — no active illumination required. Stereo depth is reliable in textured environments but degrades on featureless surfaces (plain white walls, smooth floors) and in direct sunlight.
+- **Fisheye / wide-FOV cameras** use short focal-length lenses to achieve 180°–220° horizontal fields of view. They are common as **navigation cameras** mounted on the front, rear, and sides of the body to maximize spatial coverage without rotating sensors. The trade-off is increased distortion that must be corrected before use in metric reconstruction.
+- **Structured-light / time-of-flight (ToF) cameras** project infrared patterns or pulses to measure depth directly at each pixel. Less sensitive to texture than stereo; shorter range; can struggle outdoors in bright sunlight.
+
+### LiDAR
+
+LiDAR (Light Detection And Ranging) fires rapid laser pulses and measures the time-of-flight of each return to build a precise **point cloud** of the surrounding environment.
+
+- **2D LiDAR** scans a single horizontal plane. Useful for corridor navigation and simple obstacle detection but cannot characterize terrain height variations — it cannot see a step or a pothole unless the beam happens to intercept it.
+- **3D LiDAR** stacks multiple scan planes (or uses a solid-state array) to build a full volumetric point cloud. Essential for autonomous stair climbing, terrain mapping, and outdoor navigation. Spinning 3D LiDARs (e.g., Velodyne, Ouster) provide 360° coverage; solid-state variants (e.g., Livox, Intel L515) offer narrower but very dense forward-facing coverage at lower cost.
+
+Key specs to compare: **range** (meters), **angular resolution** (degrees per point), **point rate** (points per second), and **frame rate** (Hz).
+
+### IMU (Inertial Measurement Unit)
+
+The IMU is one of the most critical sensors on a legged robot. It measures:
+
+- **Accelerometers** (3-axis): linear acceleration of the body, including gravitational acceleration, which encodes body tilt.
+- **Gyroscopes** (3-axis): angular velocity of the body around each axis.
+
+Together, a **6-axis IMU** provides orientation estimates and is the backbone of the robot's balance controller. A **9-axis IMU** adds a magnetometer to provide absolute heading (compass bearing), useful for outdoor navigation.
+
+IMU data is high-rate (typically 400–1000 Hz) and low-latency, making it irreplaceable for the fast inner loop of a balance controller even when cameras and LiDAR are available.
+
+<Note>
+  IMUs accumulate **drift** over time — small integration errors in the accelerometer and gyro measurements grow unboundedly without correction. Real systems fuse IMU data with other sensors (camera odometry, LiDAR scan matching, GPS) in a state estimator to bound this drift. If you are building your own state estimator, the IMU noise density and bias stability figures on the datasheet matter more than the raw axis count.
+</Note>
+
+### Foot Force Sensors
+
+Force-sensitive elements in the feet (or at the ankle joint) measure the **contact force** between each foot and the ground. This data feeds directly into the gait controller:
+
+- Detecting whether a foot has made contact (stance phase) or is in the air (swing phase)
+- Measuring how much weight each foot bears — useful for detecting slipping and for whole-body force distribution
+- Triggering reactive behaviors when unexpected contact forces are detected
+
+Some platforms implement this with dedicated force/torque load cells; others infer contact force from joint torque measurements.
+
+### Ultrasonic Sensors
+
+Ultrasonic transducers emit sound pulses and measure return time to detect close obstacles (typically 2 cm – 4 m). They are inexpensive and insensitive to lighting conditions, making them a good complement to cameras for very short-range collision avoidance — detecting thin objects like chair legs or glass panels that may be poorly visible to cameras and too small to register in a sparse LiDAR scan.
+
+### Thermal & Gas Sensors
+
+Inspection-oriented platforms often carry additional sensors beyond the navigation suite:
+
+- **Thermal / infrared cameras** detect heat signatures — useful for detecting overheating electrical equipment, finding hot spots in industrial plants, or searching for people in smoke-filled environments.
+- **Gas detectors** (LEL, O₂, H₂S, CO) are standard on platforms deployed in oil-and-gas or mining environments where atmosphere monitoring is mandatory.
+- **Acoustic sensors** for listening to equipment noise signatures (bearing wear, pump cavitation).
+
+These sensors add mass and require dedicated compute pipelines; they are typically available as swappable payload modules rather than core sensor fixtures.
+
+## Platform Sensor Comparison
+
+| Sensor | Unitree Go2 | Boston Dynamics Spot | ANYbotics ANYmal D | Xiaomi CyberDog 2 |
+|---|---|---|---|---|
+| 3D LiDAR | Pro/Edu variants | Optional add-on | Yes (standard) | Yes |
+| Depth Camera | Yes | Yes (5 stereo pairs) | Yes | Yes |
+| Thermal | No | Optional payload | Yes (optional) | No |
+| Foot Force Sensors | Yes | Yes | Yes | Yes |
+| IMU | Yes | Yes | Yes | Yes |
+| Wide-FOV Navigation Cams | Yes | Yes | Yes | Yes |
+| GPS | External | External | External | No |
+
+## Compute Hardware
+
+The sensor suite generates enormous volumes of data — a single 3D LiDAR can produce 600,000+ points per second, and five stereo camera pairs produce multiple high-resolution video streams simultaneously. Processing this data in real time for navigation, obstacle avoidance, and state estimation demands substantial onboard compute.
+
+<Tabs>
+  <Tab title="Unitree Go2">
+    The Go2 uses an **Arm Cortex-based** main controller board for low-level motor control and basic navigation. The **Edu** variant adds an **NVIDIA Jetson** module (Jetson Orin Nano or NX depending on configuration) for GPU-accelerated perception workloads including real-time point cloud processing, visual SLAM, and neural network inference. The two systems communicate over an internal network, allowing your application code running on the Jetson to send high-level commands to the motion controller.
+  </Tab>
+  <Tab title="Boston Dynamics Spot">
+    Spot uses **proprietary Boston Dynamics compute hardware** that is not publicly specified at the chip level. The **Spot SDK** abstracts the hardware behind a well-documented API, so you interact with services (image service, robot state service, command service) rather than raw hardware. Spot also exposes a **Spot CORE I/O** payload — a dedicated compute unit you can mount on the robot's back — for running your own perception and autonomy workloads without competing with the platform's own compute resources.
+  </Tab>
+  <Tab title="ANYbotics ANYmal D">
+    ANYmal D targets industrial inspection and uses **industrial-grade ruggedized compute** internally. Like Spot, ANYbotics abstracts the hardware through the **ANYmal Research** and **ANYbotics SDK** interfaces. The focus is on reliability and long-term operation in harsh environments rather than raw FLOPS — thermal management and vibration resistance are prioritized.
+  </Tab>
+  <Tab title="Xiaomi CyberDog 2">
+    The CyberDog 2 is built around the **NVIDIA Jetson Xavier NX**, which provides an 8-core Arm CPU paired with **384 CUDA cores** and **48 Tensor cores** for deep learning inference. This gives the platform relatively strong perception capabilities for its price and size. The Jetson's 8 GB LPDDR4x memory and NVMe SSD storage support real-time neural network inference, including pose estimation and object detection.
+  </Tab>
+</Tabs>
+
+### CPU vs. GPU Trade-offs for Real-Time Perception
+
+For **reactive locomotion control** (balance, gait, joint control), you need a **CPU** capable of running deterministic control loops at 500–1000 Hz with minimal latency. These tasks are not parallelizable in the way that GPU compute excels at, so a capable real-time CPU is non-negotiable.
+
+For **perception workloads** — point cloud registration, visual odometry, semantic segmentation, object detection — **GPU compute** dramatically accelerates throughput. Neural networks in particular see 10–50× speedups on a dedicated GPU compared to CPU-only inference. As perception algorithms grow more complex (moving from hand-crafted features to learned representations), the GPU becomes the limiting resource for how sophisticated your autonomy stack can be.
+
+<Tip>
+  For most research and inspection applications, a **camera-only setup** (stereo + wide-FOV) offers sufficient performance at significantly lower cost, weight, and power draw than a full 3D LiDAR. LiDAR becomes clearly advantageous in **low-texture environments** (long featureless corridors, outdoor fields at night), in environments where **precise metric mapping** is required, and in multi-robot systems where robots share map data. Start with cameras and add LiDAR if you hit specific capability gaps — retrofitting is generally straightforward on modular platforms.
+</Tip>

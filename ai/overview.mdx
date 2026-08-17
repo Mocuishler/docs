@@ -1,0 +1,66 @@
+---
+title: "AI & Software Overview for Quadruped Robots"
+sidebarTitle: "AI Overview"
+description: "Survey the AI and software stack powering modern quadruped robots: motion control, perception, reinforcement learning, and developer SDKs."
+---
+
+The intelligence stack of a modern quadruped robot spans from low-level motor control running at 1 kHz to high-level mission planning and natural language interaction. This is not a single piece of software — it is a layered architecture where each tier depends on the one below it, and failures propagate upward in well-defined ways. Understanding this stack helps you choose the right platform for your application, diagnose issues during integration, and design custom behaviors that slot cleanly into the existing architecture without fighting the controller.
+
+## The Software Stack
+
+Each layer of the quadruped software architecture has a distinct role, runs at a specific update rate, and exposes defined interfaces to the layers above and below it.
+
+<Steps>
+  <Step title="Hardware Abstraction Layer">
+    The lowest layer translates raw electrical signals into usable data and commands. Motor drivers convert torque commands into PWM or current setpoints; sensor interfaces decode IMU packets, encoder counts, and camera frames into consistent internal formats. This layer is typically provided by the robot manufacturer and is not directly accessible through the developer SDK.
+  </Step>
+  <Step title="State Estimation">
+    State estimation fuses data from the IMU, joint encoders, and optionally vision to produce a real-time estimate of the robot's body pose (position, orientation) and velocity. Because no single sensor is perfectly reliable — IMUs drift, encoders slip on icy terrain, cameras lose track in darkness — this layer uses probabilistic filters (EKF, factor graphs) to maintain a consistent best-estimate state at ~500–1000 Hz.
+  </Step>
+  <Step title="Whole-Body Controller">
+    The whole-body controller (WBC) takes the current state estimate and a desired motion task and computes joint torques that satisfy all constraints simultaneously: maintain balance, respect joint limits, achieve desired foot contact forces, and carry out any arm motion. It runs at 500–1000 Hz. This is where the physics of the robot is enforced in real time.
+  </Step>
+  <Step title="Motion Planning">
+    The motion planner operates at a slightly lower rate (50–200 Hz) and decides where to place each foot and how to move the body over the next few seconds. It receives desired velocity commands from the autonomy layer and translates them into footstep targets and body trajectories that the WBC can execute. Model predictive control (MPC) is the dominant algorithm at this layer.
+  </Step>
+  <Step title="Perception">
+    The perception layer processes camera and LiDAR data to build a model of the environment: a local terrain map, a list of detected obstacles, and optionally a global SLAM map for localization. It runs at sensor frame rates (10–30 Hz for LiDAR, 30 Hz for cameras) and feeds both the motion planner (terrain-aware footstep placement) and the autonomy layer (object detection, semantic understanding).
+  </Step>
+  <Step title="Mission / Autonomy Layer">
+    The autonomy layer handles route planning, waypoint navigation, task sequencing, and mission logic. This is where inspection schedules, anomaly responses, and human operator commands are processed. It runs at 1–10 Hz and uses the outputs of perception and state estimation to make high-level decisions.
+  </Step>
+  <Step title="Interface Layer">
+    The top of the stack exposes the robot's capabilities to external systems: the developer SDK (Python/C++), a REST or gRPC API, a web-based operator UI, and ROS 2 bridge nodes for research and integration workflows. This is the layer you interact with when building custom applications.
+  </Step>
+</Steps>
+
+## AI Capabilities by Platform
+
+Not every quadruped platform provides the same level of onboard intelligence. The table below summarizes the AI capabilities of the four most widely deployed platforms.
+
+| Capability | Unitree Go2 | Boston Dynamics Spot | ANYbotics ANYmal | Xiaomi CyberDog 2 |
+|---|---|---|---|---|
+| Onboard AI compute | Edge NPU | Spot Core (Intel NUC) | Payload computer | Onboard SoC |
+| SLAM | ✅ (visual + LiDAR) | ✅ (GraphNav) | ✅ (ANYmal Inspect) | ✅ (visual SLAM) |
+| Object detection | ✅ | ✅ | ✅ | ✅ |
+| Voice control | ✅ (natural language) | ⚠️ (limited) | ❌ | ✅ |
+| Open developer SDK | ✅ (full) | ✅ (full) | ⚠️ (partial) | ✅ (full) |
+| RL-trained locomotion | ✅ | ✅ | ✅ | ✅ |
+| Manipulation arm | ⚠️ (accessory) | ✅ (Spot Arm) | ⚠️ (accessory) | ❌ |
+
+## Explore the AI Stack
+
+<CardGroup cols={2}>
+  <Card title="Motion Control" icon="sliders" href="/ai/motion-control">
+    Learn how whole-body controllers, MPC, and state estimators keep your robot balanced and moving at kilohertz rates.
+  </Card>
+  <Card title="Perception" icon="eye" href="/ai/perception">
+    Explore how cameras, LiDAR, and deep learning combine to give your robot a real-time model of its environment.
+  </Card>
+  <Card title="Reinforcement Learning" icon="brain" href="/ai/reinforcement-learning">
+    Discover how RL-trained policies replace hand-coded controllers and generalize across diverse terrain.
+  </Card>
+  <Card title="Supply Chain" icon="box" href="/supply-chain">
+    Understand the components, sourcing, and lifecycle considerations behind the hardware your software runs on.
+  </Card>
+</CardGroup>

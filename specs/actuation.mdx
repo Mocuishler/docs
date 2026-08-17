@@ -1,0 +1,147 @@
+---
+title: "Actuation Systems: Motors, Joints, and Torque in Quadrupeds"
+sidebarTitle: "Actuation"
+description: "Explore how quadruped robots generate movement: actuator types, torque ratings, joint configurations, and the trade-offs between speed and force."
+---
+
+Actuation is the heart of any quadruped robot — the system of motors, transmissions, and joints that translates electrical energy into physical movement. The choices a designer makes about actuator technology ripple through every aspect of the robot's behavior: how fast it can run, how gracefully it recovers from a stumble, how safely it interacts with people and objects, and how long its joints last in the field. Understanding these choices helps you evaluate platforms, set realistic performance expectations, and debug motion problems when they arise.
+
+## Actuator Types
+
+Different quadruped platforms use fundamentally different actuation approaches. Each carries distinct trade-offs that make it better suited to certain missions.
+
+<Tabs>
+  <Tab title="Quasi-Direct Drive (QDD)">
+    **Quasi-Direct Drive** actuators use a low-ratio gear reduction (typically 6:1 to 12:1) between a high-torque density motor and the output shaft. The low ratio keeps the reflected inertia small, which means the joint can be **back-driven** by external forces — you can push on the robot's leg and the motor will yield rather than resist.
+
+    **Pros:**
+    - High torque density from a compact package
+    - Excellent backdrivability enables compliant, dynamic motion
+    - Fast response for high-bandwidth force control
+    - Relatively simple mechanical design
+
+    **Cons:**
+    - Motor runs hot at sustained high torque
+    - Lower peak torque than hydraulic systems
+    - More sensitive to shock loads than geared systems
+
+    **Used by:** Unitree (Go1, Go2, H1), MIT Mini Cheetah, Agility Robotics Digit
+  </Tab>
+  <Tab title="Series Elastic Actuators (SEA)">
+    **Series Elastic Actuators** place a calibrated spring element between the gearbox output and the joint output. The spring acts as a force sensor (deflection × stiffness = force) and provides mechanical compliance that no amount of software can fully replicate.
+
+    **Pros:**
+    - Natural compliance protects both robot and environment
+    - Accurate force sensing via spring deflection
+    - Excellent impact tolerance — the spring absorbs shock before the gearbox sees it
+    - Safer for human–robot interaction
+
+    **Cons:**
+    - Spring element adds mass and mechanical complexity
+    - Slightly lower bandwidth than direct-drive systems
+    - Energy is temporarily stored and released in the spring, adding control complexity
+
+    **Used by:** ANYbotics ANYmal series, early Boston Dynamics Atlas
+  </Tab>
+  <Tab title="Hydraulic">
+    **Hydraulic actuators** use pressurized fluid to drive pistons or rotary motors. They offer the highest force-to-weight ratio of any actuation technology at scale, which is why they appear in the largest and most powerful legged robots.
+
+    **Pros:**
+    - Extremely high peak and continuous force
+    - Good power density at large scales
+    - Can sustain high loads without overheating as quickly as electric motors
+
+    **Cons:**
+    - Require a hydraulic pump, reservoir, and fluid lines — significant system complexity
+    - Risk of fluid leaks in sensitive environments
+    - Poor energy efficiency compared to electric actuators
+    - Partial backdrivability; requires active pressure control for compliance
+
+    **Used by:** Early Boston Dynamics BigDog and early Atlas generations
+  </Tab>
+  <Tab title="Servo + Gearbox">
+    **Standard servo-and-gearbox** actuators use high-ratio gear reductions (50:1 to 300:1) to multiply motor torque. The result is compact, relatively inexpensive, and mechanically stiff — but that stiffness works against dynamic locomotion.
+
+    **Pros:**
+    - Low cost and wide availability
+    - Compact form factor
+    - High position-holding stiffness
+
+    **Cons:**
+    - High gear ratio makes the joint non-backdrivable; external forces are reflected back through the gearbox
+    - Poor impact tolerance — shock loads can strip gears
+    - Limited force control accuracy
+    - Gear friction and backlash degrade motion quality
+
+    **Used by:** Many consumer hobby quadrupeds, lower-cost research platforms
+  </Tab>
+</Tabs>
+
+## Joint Configuration
+
+The vast majority of quadruped robots use a **3-DOF leg** with the same three-joint kinematic chain on each limb. From the body outward:
+
+1. **Hip roll (hip ab/adduction)** — rotates the leg in the frontal plane, letting the robot splay its legs wider or pull them inward. This joint is critical for lateral stability.
+2. **Hip pitch (hip flex/extension)** — swings the leg forward and backward in the sagittal plane. This is the primary driver of stride length.
+3. **Knee pitch (knee flex/extension)** — bends and extends the lower leg. Controls step height, crouch depth, and leg stiffness during stance.
+
+<Info>
+  These three joints form a **serial kinematic chain**: the position of the foot in 3D space is fully determined by the angles of all three joints together. Changing any one joint angle moves the foot in a complex arc — not a straight line. Your motion planning and inverse kinematics code must account for these coupled dependencies when computing joint commands from desired foot trajectories.
+</Info>
+
+The upper leg segment between the hip pitch and knee joints is called the **thigh** (or femur). The lower segment between the knee and the foot is called the **shank** (or tibia). Some platforms add a passive **ankle** or a compliant **foot pad** that is not independently actuated but absorbs ground contact forces.
+
+## Torque & Speed Trade-offs
+
+Every actuator design involves a fundamental trade-off between **torque** (rotational force, in Newton-meters) and **speed** (angular velocity, in radians per second). You can visualize this as a torque–speed curve: at zero speed the actuator produces peak torque; at peak speed it produces zero torque. Real operation lives somewhere in the middle of this curve.
+
+**Gear ratio** determines where on this curve the motor's natural operating point maps to the joint output:
+
+- A **high gear ratio** multiplies torque but divides speed. The joint moves slowly but can hold large loads — good for walking slowly on steep slopes, but limiting for dynamic running.
+- A **low gear ratio** (as in QDD) keeps speed high and torque proportional to motor current — better for fast, dynamic motions and compliant force control.
+
+**Backdrivability** is the ability of an external force applied to the joint output to back-drive the motor shaft. A backdrivable joint will yield when you push on it; a non-backdrivable joint will resist. For legged locomotion, backdrivability is highly desirable:
+
+- It allows the robot's legs to absorb ground irregularities passively, without requiring the controller to react in time.
+- It enables **impedance control** — programming the joint to behave like a virtual spring-damper — which produces more natural, robust gaits than pure position control.
+- It makes the robot safer around people, because limbs give way under unexpected contact rather than fighting back.
+
+**Compliant actuators** (SEA and QDD) improve locomotion robustness because they tolerate modeling errors. No terrain model is perfect; a rigid, position-controlled robot stumbles when reality diverges from the model. A compliant robot bends to accommodate reality and recovers gracefully.
+
+## Actuator Type Comparison
+
+| Actuator Type | Backdrivable | Torque | Speed | Impact Tolerance | Used By |
+|---|---|---|---|---|---|
+| Quasi-Direct Drive | Yes | High | High | Good | Unitree, MIT Cheetah |
+| Series Elastic | Yes | Medium | Medium | Excellent | ANYbotics |
+| Hydraulic | Partial | Very High | Low | Good | Early Boston Dynamics |
+| Servo + Gearbox | No | Medium | Medium | Poor | Many consumer platforms |
+
+## Key Actuator Specs to Compare
+
+When evaluating actuators across datasheets and platforms, focus on these five numbers:
+
+<CardGroup cols={2}>
+  <Card title="Peak Torque (Nm)" icon="bolt">
+    The maximum torque the actuator can produce for a brief interval (typically under one second). Relevant for jumping, stair climbing, and recovering from stumbles. Compare peak torque against the torque required at the knee joint when the robot lands from a drop.
+  </Card>
+  <Card title="Continuous Torque (Nm)" icon="wave-sine">
+    The torque the actuator can sustain indefinitely without overheating. For walking and trotting, continuous torque at the hip pitch joint drives battery life and motor temperature. Peak torque is only useful if the motor can also survive the average load of a full mission.
+  </Card>
+  <Card title="Gear Ratio" icon="gears">
+    The ratio of motor revolutions to joint revolutions. Low ratios (6:1–12:1) favor speed and backdrivability. High ratios (50:1–300:1) favor torque and position holding. The gear ratio also determines how much motor inertia is reflected to the joint output — a key factor in impact response.
+  </Card>
+  <Card title="Actuator Mass (kg)" icon="weight-hanging">
+    Mass located far from the hip joint (distal mass) has an outsized effect on leg inertia and therefore on the energy cost of swinging the leg. Keeping actuator mass as proximal (close to the body) as possible is a key design principle — it is why many robots place all three motors near the hip rather than at the knee.
+  </Card>
+</CardGroup>
+
+<CardGroup cols={1}>
+  <Card title="Backdrive Threshold (Nm)" icon="hand">
+    The minimum external torque needed to overcome static friction and back-drive the joint. A lower threshold means the joint is more compliant. For QDD actuators this is typically 0.5–2 Nm; for high-ratio gearboxes it may be effectively infinite (non-backdrivable). This number directly predicts how the robot will respond to unexpected ground contact forces.
+  </Card>
+</CardGroup>
+
+<Tip>
+  When comparing datasheets, always check whether peak torque figures are **at the joint output** or **at the motor shaft**. Some manufacturers quote motor shaft torque before gear multiplication — divide by the gear ratio to get joint output torque, or multiply by the gear ratio to get it right. Mixing these up leads to large errors in load calculations.
+</Tip>

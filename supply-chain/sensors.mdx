@@ -1,0 +1,66 @@
+---
+title: "Sensor Suppliers for Quadruped Robots: Vision, LiDAR & IMU"
+sidebarTitle: "Sensors"
+description: "Explore the sensor supply chain for quadruped robots, covering depth cameras, LiDAR, force sensors, and IMU suppliers for Unitree, Tesla, and AGI Bot."
+---
+
+Sensors are the eyes and proprioception of a quadruped robot. From depth cameras that reconstruct the three-dimensional environment around the robot to LiDAR units that map entire rooms in real time, from MEMS-based IMUs that track balance at hundreds of hertz to foot-contact force sensors that detect the texture of terrain — the sensor supply chain spans dozens of specialized manufacturers across China. The sensors a robot carries define its perception capabilities, its autonomy level, and a significant fraction of its bill-of-materials cost.
+
+## Sensor Categories
+
+Quadruped robots draw on a wider sensor stack than most mobile robots, because legged locomotion demands real-time awareness of both the external environment and the robot's own internal state.
+
+### Vision / Depth
+
+RGB-D cameras, stereo cameras, and fisheye cameras provide the visual input that drives navigation, obstacle avoidance, and manipulation tasks. Depth cameras are particularly important: they give the robot a dense three-dimensional map of its immediate surroundings at video frame rates, enabling stair climbing, dynamic obstacle avoidance, and interaction with objects.
+
+### LiDAR
+
+3D spinning LiDAR and solid-state LiDAR units extend the robot's spatial awareness to longer ranges and wider fields of view than cameras alone. LiDAR is especially useful outdoors and in low-light environments where camera-based depth estimation degrades. Solid-state LiDAR — with no moving parts — is increasingly preferred for its robustness and declining cost.
+
+### Force & Torque
+
+Foot-contact force sensors detect when and how hard each foot is pressing against the ground, enabling the control system to adapt gait to uneven terrain. Joint torque sensors provide feedback that allows compliant, force-controlled motion — essential for safe interaction and for absorbing unexpected perturbations without falling.
+
+### IMU
+
+Inertial measurement units combine accelerometers and gyroscopes to track the robot's orientation, angular velocity, and linear acceleration at high update rates. MEMS-based IMUs have reached a point of cost and performance that makes them standard in every quadruped platform. They are the primary sensor for maintaining balance during dynamic gaits.
+
+### Environmental
+
+Inspection-oriented quadrupeds — deployed in industrial plants, mines, or hazardous sites — carry additional environmental sensors including gas detectors, temperature probes, and humidity sensors. These are supplied by a different subset of manufacturers than the motion-sensing stack.
+
+---
+
+## Key Sensor Suppliers
+
+The following companies supply sensors to one or more of the leading quadruped and humanoid robot platforms.
+
+| Company | Chinese Name | City | Stock | Customers | Sensor Type |
+|---|---|---|---|---|---|
+| Orbbec | 奥比中光 | Shenzhen | 688322.SH | AGI Bot, Unitree | Depth cameras (RGB-D); widely deployed across Chinese robot platforms |
+| DJI | 大疆 | Shenzhen | Private | Unitree | Cameras and vision modules; deep expertise from drone platform development |
+| Luster | 凌云光 | Beijing | 688400.SH | Unitree | Machine vision systems; strong background in industrial inspection |
+| MEMSensing | 敏芯股份 | Suzhou | 688286.SH | Tesla | MEMS pressure and inertial sensors; automotive-grade reliability |
+| Hanwei Electronics | 汉威科技 | Zhengzhou | 300007.SZ | Tesla, AGI Bot | Multi-type sensors including gas, force, and environmental |
+| Xindong Link | 芯动联科 | Wuxi | 688582.SH | Tesla | IMU chips; MEMS-based inertial sensing at chip level |
+| Ampelon | 安培龙 | Shenzhen | 301289.SZ | Tesla | Force and pressure sensors; precision measurement focus |
+| Keli Sensing | 柯力传感 | Ningbo | 603662.SH | Tesla | Weight and force sensors; high-volume industrial sensing background |
+| Donghua Test | 东华测试 | Jingjiang | 300354.SZ | AGI Bot | Test and measurement sensors; dynamic force and vibration |
+| Bojie Technology | 博杰股份 | Zhuhai | 002975.SZ | Tesla | Machine vision sensors; automated optical inspection expertise |
+
+<Tip>
+  **Orbbec** depth cameras are among the most widely deployed in Chinese quadruped robots. Orbbec's RGB-D technology is used in Unitree and AGI Bot platforms and is directly comparable in form factor and API to the Intel RealSense line, making it a natural choice for teams already familiar with depth camera development workflows. If you are evaluating sensor options for a new quadruped design, Orbbec's SDK ecosystem and available reference integrations make it a practical starting point.
+</Tip>
+
+---
+
+## Reading the Sensor Landscape
+
+A few structural observations are worth keeping in mind as you navigate this supplier map.
+
+**DJI's involvement** is notable because DJI is primarily known as a drone manufacturer, not a component supplier. Their sensor and vision modules carry significant brand recognition and have been hardened through years of high-volume aerial deployment — but DJI is also subject to US export restrictions, which creates a supply chain risk for any robot platform that depends on their hardware for export-market products.
+
+**IMU consolidation** is relatively tight. Xindong Link and MEMSensing are among a small number of Chinese companies producing IMU chips at the precision and update rate required for dynamic legged locomotion. A disruption to either supplier would be difficult to route around quickly, because qualifying a new IMU supplier requires extensive recalibration of the robot's state estimation stack.
+
+**Environmental sensor suppliers** — Hanwei Electronics in particular — have a broader product portfolio than pure robotics suppliers. This gives them resilience against demand fluctuations in any single end market, but it also means robotics may not be their highest-priority segment when capacity is constrained.

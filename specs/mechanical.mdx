@@ -1,0 +1,90 @@
+---
+title: "Mechanical Specifications: Quadruped Robot Body & Structure"
+sidebarTitle: "Mechanical"
+description: "Understand key mechanical specs for quadruped robots: body dimensions, mass, degrees of freedom, joint configurations, and structural materials."
+---
+
+Mechanical specifications define the physical capabilities of a quadruped robot — how large it is, how heavy, how many joints give it freedom of motion, and what environmental forces it can withstand. Before selecting or deploying a platform, understanding these numbers helps you predict whether a robot can fit through a doorway, climb the stairs in your facility, survive a rainstorm, or carry the payload your mission requires. The sections below walk you through each metric and show how real platforms compare.
+
+## Key Mechanical Metrics
+
+### Mass
+
+A robot's mass directly affects its energy consumption, payload-to-weight ratio, and the forces it exerts on surfaces. Across the industry you'll find a wide range:
+
+- **Consumer / research platforms** (e.g., Unitree Go2, Xiaomi CyberDog 2): roughly **8–16 kg**. Lightweight, easy to transport by hand, but limited payload and structural robustness.
+- **Professional inspection platforms** (e.g., Boston Dynamics Spot): roughly **30–35 kg**. Heavier construction supports larger payloads and more ruggedized electronics.
+- **Industrial / heavy-duty platforms** (e.g., ANYbotics ANYmal D): **40–80 kg**. Built for continuous outdoor operation in harsh environments, often ATEX-rated.
+
+A heavier robot is not inherently worse — it often means more durable joints, larger batteries, and higher continuous torque ratings. Match mass to your operational context.
+
+### Dimensions (L × W × H)
+
+Body dimensions determine whether a robot can navigate the spaces you care about. A robot that is too wide cannot pass through a standard doorway (typically 76–81 cm); one that is too tall may not clear equipment or ductwork. Always check the **folded/transport dimensions** as well as the standing operating height, because the two can differ significantly.
+
+### Degrees of Freedom (DOF)
+
+DOF counts the number of independently actuated joints. The industry standard for a quadruped is **12 DOF — three per leg**:
+
+1. **Hip ab/adduction (hip roll)** — swings the leg side to side
+2. **Hip flex/extension (hip pitch)** — swings the leg forward and backward
+3. **Knee flex/extension (knee pitch)** — bends and extends the lower leg
+
+Some platforms add extra DOF for a head, neck, or tail. The Xiaomi CyberDog 2, for example, reaches **19 total DOF** by adding a 7-DOF articulated neck-and-head assembly, enabling richer interaction and expanded sensing directions.
+
+<Info>
+  More degrees of freedom give a robot greater agility and the ability to perform complex maneuvers, but they also increase mechanical complexity, the number of motor controllers required, and the software needed to coordinate motion. For purely navigational tasks, 12 DOF is usually sufficient.
+</Info>
+
+### Ground Clearance
+
+Ground clearance is the vertical distance between the lowest point of the robot's belly and the ground when standing at nominal height. Higher clearance lets the robot traverse rubble, thick vegetation, and uneven terrain without snagging its chassis.
+
+### Step Height
+
+Step height is the maximum single-step obstacle the robot can climb. It is typically 50–70% of the robot's lower leg length. You'll see values from about **15 cm** on compact platforms to **30+ cm** on larger ones.
+
+### Stair Climbing
+
+Most professional quadrupeds can negotiate standard building staircases (typically 17–18 cm rise, 28 cm run). Manufacturer data sheets often quote a maximum **stair rise** the robot has been validated on; verify this against the specific stairs in your facility before deployment.
+
+### Maximum Slope Angle
+
+Quoted in degrees from horizontal, this is the steepest incline the robot can climb and descend reliably. Values cluster around **30°–35°** for most modern platforms. Note that the quoted figure assumes a firm, high-traction surface — wet metal grating or loose gravel will reduce effective capability.
+
+### IP Rating (Ingress Protection)
+
+The IP rating tells you how well the robot's enclosure resists solid particles and liquids. You'll find this specification critical for outdoor or industrial deployments.
+
+## Platform Comparison
+
+| Spec | Unitree Go2 | Boston Dynamics Spot | ANYbotics ANYmal D | Xiaomi CyberDog 2 |
+|---|---|---|---|---|
+| Mass | 15 kg | 32.5 kg | 50 kg | 8.9 kg |
+| Height (standing) | 60 cm | 84 cm | 75 cm | 47 cm |
+| Total DOF | 12 | 12 | 12 | 19 |
+| Max Speed | 3.5 m/s | 1.6 m/s | 1.0 m/s | 3.2 m/s |
+| Max Slope | 35° | 30° | 35° | 30° |
+| Payload | 6 kg | 14 kg | 10 kg | 3 kg |
+| IP Rating | IP67 | IP54 | IP67 | IP44 |
+
+## Reading an IP Rating
+
+An IP rating consists of two digits. The first digit rates protection against **solid particles** (dust); the second rates protection against **liquids** (water). A higher digit means better protection.
+
+| IP Code | Solid Protection (1st digit) | Liquid Protection (2nd digit) | Typical Meaning |
+|---|---|---|---|
+| **IP44** | Protected against objects > 1 mm | Protected against water splashing from any direction | Indoor use, light splashing |
+| **IP54** | Dust-protected (limited ingress, no harmful deposit) | Protected against water splashing from any direction | Light outdoor use, rain-resistant |
+| **IP67** | Dust-tight (no ingress) | Protected against temporary immersion up to 1 m for 30 min | Outdoor field use, puddles, rain |
+| **IP68** | Dust-tight (no ingress) | Protected against continuous immersion beyond 1 m (manufacturer-defined) | Submersible applications |
+
+In practical terms:
+- **IP44** — fine for a controlled indoor environment; avoid hosing down or operating in heavy rain.
+- **IP54** — handles rain and light splashing; not suitable for washing down or immersion.
+- **IP67** — can be briefly submerged; suitable for muddy fields, washing down the chassis with a hose, and most outdoor inspection tasks.
+- **IP68** — full immersion capability; typically found on specialized underwater or extreme-environment variants.
+
+<Note>
+  IP ratings are tested under laboratory conditions. Repeated immersion, physical wear on gaskets, or modifications to the chassis (e.g., drilling cable pass-throughs) can reduce effective protection. Inspect seals regularly on robots used in wet environments.
+</Note>
